@@ -5,7 +5,7 @@ redirect_from:
   - /docs/hardware/omni/building/
 ---
 
-> **Have a kit?** You can skip this page and go to the [motor cables]({{ site.baseurl }}/docs/omni/hardware/motor-cables/).
+> **Have a kit?** You can skip this page and go to the [bottom plate]({{ site.baseurl }}/docs/omni/hardware/bottom-plate/).
 {: .tip}
 
 ## 1. Get the parts

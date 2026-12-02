@@ -3,9 +3,11 @@
    > If a message says the drive has a problem or asks to "fix" or "scan" it, **ignore it**. Close the message.
    {: .warn}
 
-2. **Open the drive called `bootfs`** in File Explorer (Windows) or Finder (Mac).
+{% if include.robot == "classic" %}2. **Open the drive called `system-boot`** in File Explorer (Windows) or Finder (Mac). The name can be a little different on some laptops; it is the small drive that holds `mbot_config.txt`.
 
-   {% include gallery.html dir="/assets/images/setup/" files="sd_device.png" captions="The SD card shows up as bootfs" size="md" %}
+   {% include gallery.html dir="/assets/images/setup/" files="sd_device.png" captions="Example from the Omni card, where the drive is called bootfs. On the Classic it is called system-boot." size="md" %}{% else %}2. **Open the drive called `bootfs`** in File Explorer (Windows) or Finder (Mac).
+
+   {% include gallery.html dir="/assets/images/setup/" files="sd_device.png" captions="The SD card shows up as bootfs" size="md" %}{% endif %}
 
 3. **Open `mbot_config.txt`** with any text editor (Notepad, TextEdit, VS Code).
 
@@ -33,9 +35,6 @@ new_wifi_password=HomeWifiPassword
 | `mbot_ap_password` | Password for the robot's hotspot. Default: `{{ site.data.mbot.hotspot_password }}` | Leave as is unless told to change it |
 | `new_wifi_ssid` | Name of a normal Wi-Fi network, for example your home Wi-Fi | Only for home or phone hotspot Wi-Fi |
 | `new_wifi_password` | Password for that Wi-Fi network | Only with `new_wifi_ssid` |
-| `mbot_ip_list_url` | Web address of your course IP registry on GitHub, ending in `.git` | Only if your course uses one |
-| `mbot_ip_list_user` | GitHub user the robot uses to post its IP | Only with the registry |
-| `mbot_ip_list_token` | GitHub token for that user (used instead of a password) | Only with the registry |
 
 > **MWireless is not set here.** University Wi-Fi needs your own login, so you set it up in the "Join Wi-Fi" step. If you are on campus, leave the Wi-Fi lines as they are.
 {: .tip}

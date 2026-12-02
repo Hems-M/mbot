@@ -17,7 +17,7 @@ redirect_from:
   <a class="card" href="{{ '/docs/classic/software/' | relative_url }}">
     <span class="card-icon">{% include icon.html name="terminal" %}</span>
     <span class="tag">7 steps</span>
-    <span class="card-title">Software (server setup)</span>
+    <span class="card-title">Software (headless setup)</span>
     <p class="card-text">No desktop on the robot. Flash the SD card, join Wi-Fi from a terminal, calibrate and drive.</p>
     <span class="card-go">Set up the software {% include icon.html name="arrow-right" %}</span>
   </a>

@@ -9,4 +9,4 @@ The file is called `mbot_config.txt`. The robot reads it every time it starts, s
 
 ## Edit the file
 
-{% include steps/edit-config.md %}
+{% include steps/edit-config.md robot="classic" %}

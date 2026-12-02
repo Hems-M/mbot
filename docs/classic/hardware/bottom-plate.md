@@ -64,9 +64,6 @@ The caster is the small metal ball that holds up the back of the robot.
 3. Screw it in with two M2.5 x 5 mm screws. Repeat for the other motor.
 {: .steps}
 
-> This guide is for motors with **48 resolution** encoders. Your robot may have a different encoder. See [Which encoder do I have?]({{ site.baseurl }}/docs/classic/software/calibrate/#which-encoder)
-{: .warn}
-
 {% include gallery.html dir="/assets/images/hardware/classic/assembly/bottomPlate/" files="3-motor-mount.jpg" captions="Motor in the mount, wires to the back" size="md" %}
 
 ## 4. Add the short standoffs

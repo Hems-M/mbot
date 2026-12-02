@@ -41,9 +41,13 @@ Click **Terminal > New Terminal**. This terminal runs **on the robot**. You type
 
 {% include gallery.html dir="/assets/images/programming/" files="remote-connect-vsc.png" captions="A terminal on the robot inside VS Code" size="one" %}
 
+{% unless include.robot == "classic" %}
 ## Video
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/65J26m_rSxE" title="Connecting to the MBot with VS Code" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+The video was recorded on an MBot Omni. The VS Code steps are the same for both robots.
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/65J26m_rSxE" title="Connecting to the MBot with VS Code (recorded on an MBot Omni)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+{% endunless %}
 
 > **Your IP changed?** When the robot's address changes (for example hotspot vs MWireless), add it again as a new host with the new address.
 {: .tip}

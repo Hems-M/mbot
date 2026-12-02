@@ -33,7 +33,7 @@
         title: Classic software setup
         url: /docs/classic/software/
     - id: classic-software
-      title: Software (server setup)
+      title: Software (headless setup)
       url: /docs/classic/software/
       steps:
         - title: Flash the SD card
@@ -64,8 +64,6 @@
       steps:
         - title: Parts and design files
           url: /docs/omni/hardware/parts/
-        - title: Motor cables
-          url: /docs/omni/hardware/motor-cables/
         - title: Bottom plate
           url: /docs/omni/hardware/bottom-plate/
         - title: Middle plate
@@ -110,31 +108,35 @@
       url: /docs/guides/wifi/
     - title: Connect with VS Code
       url: /docs/guides/vscode/
-    - title: Connect with NoMachine
-      url: /docs/guides/nomachine/
-    - title: Drive with the web app
-      url: /docs/guides/drive/
     - title: Flash firmware
       url: /docs/guides/firmware/
-    - title: MBot Bridge API
-      url: /docs/guides/bridge-api/
-    - title: Mapping and localization
-      url: /docs/guides/mapping/
-    - title: Command line tools
-      url: /docs/guides/cli-tools/
     - title: The control board
       url: /docs/guides/control-board/
-    - title: Build a new image (advanced)
+    - title: ROS 2 tools (Classic)
+      url: /docs/guides/ros2-tools/
+    - title: Connect with NoMachine (Omni)
+      url: /docs/guides/nomachine/
+    - title: Drive with the web app (Omni)
+      url: /docs/guides/drive/
+    - title: MBot Bridge API (Omni)
+      url: /docs/guides/bridge-api/
+    - title: Mapping and localization (Omni)
+      url: /docs/guides/mapping/
+    - title: Command line tools (Omni)
+      url: /docs/guides/cli-tools/
+    - title: Build a new image (Omni)
       url: /docs/guides/new-image/
 
 - title: Help
   url: /docs/help/
   items:
-    - title: Common problems
+    - title: Pick your robot
       url: /docs/help/
-    - title: Hardware problems
-      url: /docs/help/hardware/
-    - title: Software problems
-      url: /docs/help/software/
-    - title: Network problems
-      url: /docs/help/network/
+    - title: "Classic: common problems"
+      url: /docs/help/classic/
+    - title: "Classic: hardware problems"
+      url: /docs/help/classic/hardware/
+    - title: "Omni: common problems"
+      url: /docs/help/omni/
+    - title: "Omni: hardware problems"
+      url: /docs/help/omni/hardware/

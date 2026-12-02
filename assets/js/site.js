@@ -63,6 +63,7 @@
       });
     });
     pre.appendChild(btn);
+    pre.classList.add("has-copy");
   });
 
   /* ---------- Heading links and "On this page" ---------- */
@@ -249,38 +250,24 @@
     }
     function clearFiles() {
       setLink("calib", ""); setLink("main", "");
-      setText("calib", "mbot_calibrate_<your-robot>.uf2");
-      setText("main", "mbot_<your-robot>.uf2");
-      setText("wget-main", "# Choose your options in the firmware picker first");
-      setText("flash-calib", "sudo mbot-upload-firmware flash mbot_calibrate_<your-robot>.uf2");
-      setText("flash-main", "sudo mbot-upload-firmware flash mbot_<your-robot>.uf2");
+      setText("calib", "mbot_calibrate_omni_<your-wheel>.uf2");
+      setText("main", "mbot_omni_<your-wheel>.uf2");
+      setText("wget-main", "# Choose your wheel size in the firmware picker first");
+      setText("flash-calib", "sudo mbot-upload-firmware flash mbot_calibrate_omni_<your-wheel>.uf2");
+      setText("flash-main", "sudo mbot-upload-firmware flash mbot_omni_<your-wheel>.uf2");
     }
     function update() {
-      var type = fixed || val("fw-type");
-      var enc = val("fw-enc");
+      var type = fixed || "omni";
+      var enc = picker.getAttribute("data-enc") || "48";
       var wheel = val("fw-wheel");
-      if (omniRow) omniRow.hidden = type !== "omni";
       status.classList.remove("is-ready", "is-error");
-
-      var motor = type ? "mbot_" + type + "_motor_test.uf2" : "";
-      setLink("motor", motor ? rootUrl + motor : "");
-      setText("motor", motor || "mbot_<type>_motor_test.uf2");
-      setText("wget-tests", "wget " + rootUrl + "mbot_encoder_test.uf2" + (motor ? "\nwget " + rootUrl + motor : ""));
-
-      var ready = type && enc && (type === "classic" || wheel);
-      // Firmware v1.2.0 has no Omni files for the 40 resolution encoder.
-      if (type === "omni" && enc === "40" && ver === "v1.2.0") {
-        status.textContent = "There is no " + ver + " firmware for the Omni with the 40 resolution encoder. Ask course staff which firmware to use.";
-        status.classList.add("is-error");
+      setText("wget-tests", "wget " + rootUrl + "mbot_encoder_test.uf2\nwget " + rootUrl + "mbot_" + type + "_motor_test.uf2");
+      if (!wheel) {
+        status.textContent = "Choose your wheel size to get your files.";
         clearFiles();
         return;
       }
-      if (!ready) {
-        status.textContent = "Choose the options above to get your files.";
-        clearFiles();
-        return;
-      }
-      var suffix = type === "classic" ? "enc" + enc : "enc" + enc + "_w" + wheel + "mm";
+      var suffix = "enc" + enc + "_w" + wheel + "mm";
       var calib = "mbot_calibrate_" + type + "_" + ver + "_" + suffix + ".uf2";
       var main = "mbot_" + type + "_" + ver + "_" + suffix + ".uf2";
       setLink("calib", rootUrl + calib); setLink("main", rootUrl + main);

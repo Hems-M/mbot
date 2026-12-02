@@ -1,4 +1,4 @@
-Every MBot runs a small web app. You open it in your laptop's browser and drive with the keyboard. This is the quickest way to check that motors, encoders and firmware all work.
+The MBot Omni runs a small web app. You open it in your laptop's browser and drive with the keyboard. This is the quickest way to check that motors, encoders and firmware all work.
 
 > **Put the robot on the floor** on a flat surface. Never drive it on a table.
 {: .danger}
@@ -22,5 +22,5 @@ Every MBot runs a small web app. You open it in your laptop's browser and drive 
 
 **It worked if** the robot drives where you tell it and goes roughly straight. It will not be perfectly straight, but it should be close.
 
-> **Not driving, or driving crooked?** See [My robot is not driving]({{ site.baseurl }}/docs/help/#not-driving) and [My robot drives crooked]({{ site.baseurl }}/docs/help/#crooked).
+> **Not driving, or driving crooked?** See [My robot is not driving]({{ site.baseurl }}/docs/help/omni/#not-driving) and [My robot drives crooked]({{ site.baseurl }}/docs/help/omni/#crooked).
 {: .warn}

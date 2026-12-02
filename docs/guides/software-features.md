@@ -1,36 +1,42 @@
 ---
 title: What is on the robot
-summary: "Every tool on the MBot, in one place: what it does, when to use it, and which setup has it."
+summary: "Every tool on the MBot, in one place: what it does and when to use it. The Classic and the Omni run different software, so each has its own list."
 ---
-
-**How to read the tables:** the grey text under each tool name is the command or place you use it. The **Setup** column shows which robot setup has the tool.
-
-<p><span class="badge badge-classic">Classic</span> MBot Classic server setup (no desktop) &nbsp; <span class="badge badge-omni">Omni</span> MBot Omni desktop setup</p>
 
 ## The two setups side by side
 
 {% include compare-table.html %}
 
-## All tools
+## MBot Classic (headless setup)
 
-{% include features-table.html %}
+{% include features-table.html robot="classic" %}
 
-## Background services
+### Background services
 
-These programs start by themselves when the robot turns on. If something stops working, check its service. See [Check a service]({{ site.baseurl }}/docs/help/software/#check-a-service) for how.
+These programs start by themselves when the robot turns on. If something stops working, check its service with `systemctl status <name>`. See [Classic help]({{ site.baseurl }}/docs/help/classic/#check-a-service).
 
-{% include services-table.html %}
+{% include services-table.html robot="classic" %}
+
+## MBot Omni (desktop setup)
+
+{% include features-table.html robot="omni" %}
+
+### Background services
+
+These programs start by themselves when the robot turns on. If something stops working, check its service with `mbot service status`. See [Omni help]({{ site.baseurl }}/docs/help/omni/#check-a-service).
+
+{% include services-table.html robot="omni" %}
 
 ## Which tool do I use?
 
-| I want to... | Use |
-|---|---|
-| Type commands on the robot | SSH, or the terminal in VS Code |
-| Write and run code | VS Code Remote-SSH |
-| Get the robot on campus Wi-Fi | `sudo mwireless-setup` (Classic), SecureW2 JoinNow in NoMachine (Omni) |
-| Change the robot name or home Wi-Fi | `mbot_config.txt` on the SD card |
-| Check the robot quickly works | The MBot web app |
-| See if sensor data is coming in | `mbot lcm-spy`, or `http://<robot-ip>/spy` |
-| See if a background program is running | `mbot service status` |
-| Load firmware | `sudo mbot-upload-firmware flash <file>.uf2` |
-| Get help from course staff | Save `sudo journalctl -b` to a file and send it |
+| I want to... | MBot Classic | MBot Omni |
+|---|---|---|
+| Type commands on the robot | SSH, or the terminal in VS Code | SSH, or the terminal in VS Code |
+| Write and run code | VS Code Remote-SSH | VS Code Remote-SSH |
+| Get the robot on campus Wi-Fi | `sudo mwireless-setup` | SecureW2 JoinNow in NoMachine |
+| Change the robot name or home Wi-Fi | `mbot_config.txt` on the SD card | `mbot_config.txt` on the SD card |
+| Check the robot quickly works | `teleop_twist_keyboard` | The MBot web app |
+| See sensor data | Foxglove, `ros2 topic echo` | `mbot lcm-spy`, the web app |
+| See if a background program is running | `systemctl status <name>` | `mbot service status` |
+| Load firmware | `sudo mbot-upload-firmware flash <file>.uf2` | `sudo mbot-upload-firmware flash <file>.uf2` |
+| Get help from course staff | Save `sudo journalctl -b` to a file and send it | Save `sudo journalctl -b` to a file and send it |

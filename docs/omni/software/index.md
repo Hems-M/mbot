@@ -9,7 +9,7 @@ needs: [Built robot, microSD card and reader, Laptop with VS Code and NoMachine,
 
 The robot runs Linux **with a desktop**, like a normal computer. You see that desktop on your laptop with **NoMachine**, a remote desktop app. You use it to join MWireless and for tools that open a window. For writing code, use **VS Code**, the same as on the Classic.
 
-> **MBot Classic users:** the Classic uses the newer [server setup]({{ site.baseurl }}/docs/classic/software/), with no desktop.
+> **MBot Classic users:** the Classic uses the newer [headless setup]({{ site.baseurl }}/docs/classic/software/), with no desktop.
 {: .tip}
 
 ## The steps

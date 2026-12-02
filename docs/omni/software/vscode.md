@@ -9,4 +9,4 @@ Use the IP address from the robot's screen. Not sure? See [Find your robot's IP]
 > **VS Code or NoMachine?** Use **VS Code** for code and terminal commands. Use **NoMachine** only when a tool needs a window on the robot desktop.
 {: .tip}
 
-{% include steps/vscode.md %}
+{% include steps/vscode.md robot="omni" %}

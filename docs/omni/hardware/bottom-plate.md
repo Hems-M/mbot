@@ -107,7 +107,7 @@ Pass the motor wires through the cut out in the plate. Plug each one into the co
 > **The white wire goes on the pin marked GND** for every motor.
 {: .warn}
 
-{% include gallery.html dir="/assets/images/hardware/omni/bottomPlate/" files="6-connect-motors.png" captions="Motor cables in M0, M1, M2" size="one" %}
+{% include gallery.html dir="/assets/images/hardware/omni/bottomPlate/" files="6-connect-motors.png" captions="Motors plugged into M0, M1, M2" size="one" %}
 
 ## 7. Add the standoffs
 

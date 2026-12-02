@@ -2,7 +2,8 @@
 <table class="feature-table">
   <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">Check it when</th></tr></thead>
   <tbody>
-  {%- for s in site.data.features.services %}
+  {%- assign svc = site.data.features.services[include.robot] | default: site.data.features.services.omni -%}
+  {%- for s in svc %}
     <tr>
       <th scope="row" data-label="Service"><code>{{ s.name }}</code></th>
       <td data-label="What it does">{{ s.what }}</td>

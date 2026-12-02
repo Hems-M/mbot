@@ -19,7 +19,7 @@ needs: [Your uniqname and UM password, SSH terminal on the robot (step 3)]
    sudo mwireless-setup
    ```
    If it asks for a password first, that is the robot password: `{{ site.data.mbot.password }}`
-2. Type your **uniqname** when asked. Only the uniqname, not the full email.
+2. Type your **uniqname** when asked.
 3. Type your **UM password** when asked. Nothing shows while you type.
 4. The robot turns off its hotspot and joins MWireless. **Your SSH window stops responding.** This is expected: the hotspot you were on is gone. Close the window.
 5. Join your laptop back to **MWireless**.
@@ -48,4 +48,4 @@ The robot saves your login, so it joins MWireless by itself every time it starts
 
 - **No IP on the screen after a few minutes:** restart the robot. If the hotspot comes back, connect to it and run `sudo mwireless-setup --diagnose`.
 - **The robot is on MWireless but SSH does not connect:** check your laptop is on **MWireless** too (not MGuest, not the hotspot).
-- More fixes: [Network problems]({{ site.baseurl }}/docs/help/network/).
+- More fixes: [Classic network problems]({{ site.baseurl }}/docs/help/classic/#network).

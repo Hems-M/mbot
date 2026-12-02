@@ -1,10 +1,13 @@
 ---
-title: Mapping and localization
+title: Mapping and localization (Omni)
 summary: "Build a map of the room with the lidar, then let the robot find itself on that map. Done from the MBot web app."
 needs: [Robot IP address, Lidar plugged in]
 redirect_from:
   - /docs/tutorials/mapping/
 ---
+
+> **MBot Omni only.** This page uses the MBot web app and the LCM SLAM service on the Omni. The MBot Classic runs ROS 2 instead; see [ROS 2 tools (Classic)]({{ site.baseurl }}/docs/guides/ros2-tools/).
+{: .note}
 
 This uses **SLAM** (simultaneous localization and mapping). The robot builds the map while it works out where it is.
 

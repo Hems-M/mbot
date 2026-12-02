@@ -29,7 +29,7 @@ Every time it starts, the robot:
 
 ## MWireless on the Classic
 
-On the MBot Classic server setup, one command does it. Full steps: [Classic, Join Wi-Fi]({{ site.baseurl }}/docs/classic/software/wifi/).
+On the MBot Classic headless setup, one command does it. Full steps: [Classic, Join Wi-Fi]({{ site.baseurl }}/docs/classic/software/wifi/).
 
 ```bash
 sudo mwireless-setup            # join MWireless (asks for your uniqname and password)
@@ -50,7 +50,7 @@ sh SecureW2_JoinNow.run
 For a normal network with just a name and password:
 
 1. Turn the robot off and take out the SD card.
-2. Put it in your laptop and open the `bootfs` drive.
+2. Put it in your laptop and open the boot drive: `system-boot` on the Classic, `bootfs` on the Omni.
 3. Open `mbot_config.txt` and set:
    ```ini
    new_wifi_ssid=YourWiFiName

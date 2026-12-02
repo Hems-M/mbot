@@ -12,4 +12,4 @@ Not sure of the IP? See [Find your robot's IP]({{ site.baseurl }}/docs/guides/fi
 
 ## Next
 
-Make the robot move from your own code with the [MBot Bridge API]({{ site.baseurl }}/docs/guides/bridge-api/).
+Make the robot move from your own code: on the Classic with [ROS 2]({{ site.baseurl }}/docs/guides/ros2-tools/), on the Omni with the [MBot Bridge API]({{ site.baseurl }}/docs/guides/bridge-api/).

@@ -12,14 +12,6 @@ redirect_from:
   - /docs/teaching/course-image/
 ---
 
-## Where are you now?
-
-<ul class="path-list">
-  <li><a href="#pick-your-robot"><span class="path-num">1</span><span><span class="path-title">My robot is not built yet</span><span class="path-text">Pick your robot below and open Hardware.</span></span>{% include icon.html name="arrow-right" %}</a></li>
-  <li><a href="#pick-your-robot"><span class="path-num">2</span><span><span class="path-title">My robot is built, but the software is not set up</span><span class="path-text">Pick your robot below and open Software.</span></span>{% include icon.html name="arrow-right" %}</a></li>
-  <li><a href="{{ '/docs/guides/drive/' | relative_url }}"><span class="path-num">3</span><span><span class="path-title">My robot is set up and ready</span><span class="path-text">Test drive it, then start programming with the guides.</span></span>{% include icon.html name="arrow-right" %}</a></li>
-</ul>
-
 > **Students:** your course staff may have already set up your robot, or may use a different image. Check your course website first. See [UM Courses]({{ site.baseurl }}/courses/).
 {: .tip}
 
@@ -29,7 +21,7 @@ redirect_from:
   <div class="card">
     <div class="card-img"><img src="{{ '/assets/images/mbot-no-bkg.png' | relative_url }}" alt="MBot Classic"></div>
     <span class="card-title">MBot Classic</span>
-    <p class="card-text">Two wheels and a caster, Raspberry Pi 5. Software uses the <strong>server setup</strong>: no desktop on the robot.</p>
+    <p class="card-text">Two wheels and a caster, Raspberry Pi 5. Software uses the <strong>headless setup</strong>: no desktop on the robot.</p>
     <div class="btn-row">
       <a class="btn btn-ghost" href="{{ '/docs/classic/hardware/' | relative_url }}">Hardware</a>
       <a class="btn btn-blue" href="{{ '/docs/classic/software/' | relative_url }}">Software</a>

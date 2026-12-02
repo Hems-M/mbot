@@ -22,4 +22,4 @@ redirect_from:
 - Click any photo to see it larger.
 - Some screws look alike. Check the length in the table (for example M2.5 x 6 mm or M2.5 x 8 mm).
 - The camera mount and the OLED mount are both white 3D printed parts. They look similar but are different.
-- This guide covers motors with **48 resolution** encoders. Not sure which you have? See [Which encoder do I have?]({{ site.baseurl }}/docs/classic/software/calibrate/#which-encoder)
+- Every MBot uses motors with the **48 resolution** encoder, already attached.

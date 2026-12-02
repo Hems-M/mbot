@@ -1,9 +1,12 @@
 ---
-title: MBot Bridge API
-summary: "Simple functions to drive the robot and read its sensors, in Python or C++."
+title: MBot Bridge API (Omni)
+summary: "Simple functions to drive the MBot Omni and read its sensors, in Python or C++. Part of the LCM software."
 redirect_from:
   - /docs/tutorials/bridge/
 ---
+
+> **MBot Omni only.** The MBot Bridge API is part of the **LCM** software that runs on the Omni. It does not exist on the MBot Classic. The MBot Classic runs ROS 2 instead; see [ROS 2 tools (Classic)]({{ site.baseurl }}/docs/guides/ros2-tools/).
+{: .note}
 
 The API talks to the **MBot Bridge server** on the robot. On the full MBot images the server starts by itself (service `mbot-bridge.service`). Start it before you run your code if it is not running.
 

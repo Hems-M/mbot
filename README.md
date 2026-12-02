@@ -12,7 +12,7 @@ Home (index.html)
 │   ├── Robot basics (docs/basics.md)
 │   ├── MBot Classic (docs/classic/)
 │   │   ├── Hardware  (docs/classic/hardware/)  5 steps
-│   │   └── Software  (docs/classic/software/)  7 steps, server setup (no desktop)
+│   │   └── Software  (docs/classic/software/)  7 steps, headless setup (no desktop)
 │   ├── MBot Omni (docs/omni/)
 │   │   ├── Hardware  (docs/omni/hardware/)     6 steps
 │   │   └── Software  (docs/omni/software/)     7 steps, desktop setup with NoMachine
@@ -35,7 +35,7 @@ Old page addresses (for example `/docs/setup/01-install-os/`) redirect to the ne
 | Theme switch, search, copy buttons, image viewer, firmware picker | `assets/js/site.js` |
 | Page templates | `_layouts/` |
 
-The MBot Classic server image link is empty in `_data/mbot.yml` (`images.classic_server`). While it is empty, the "Flash the SD card" page tells students to ask course staff. Add the link there when the image is released.
+The MBot Classic headless image link is empty in `_data/mbot.yml` (`images.classic_headless`). While it is empty, the "Flash the SD card" page tells students to ask course staff. Add the link there when the image is released.
 
 ## Writing a page
 

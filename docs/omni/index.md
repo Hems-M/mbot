@@ -9,9 +9,9 @@ redirect_from:
 <div class="cards cards-2">
   <a class="card" href="{{ '/docs/omni/hardware/' | relative_url }}">
     <span class="card-icon">{% include icon.html name="tool" %}</span>
-    <span class="tag">6 steps</span>
+    <span class="tag">5 steps</span>
     <span class="card-title">Hardware</span>
-    <p class="card-text">Parts list and motor cables, then build the bottom, middle and top plates and connect the cables.</p>
+    <p class="card-text">Parts list, then build the bottom, middle and top plates and connect the cables.</p>
     <span class="card-go">Build the robot {% include icon.html name="arrow-right" %}</span>
   </a>
   <a class="card" href="{{ '/docs/omni/software/' | relative_url }}">

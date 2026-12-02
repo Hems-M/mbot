@@ -1,12 +1,12 @@
 ---
-title: Connect with NoMachine
+title: Connect with NoMachine (Omni)
 summary: "NoMachine shows the robot's desktop on your laptop. Only the MBot Omni desktop setup has a desktop."
 needs: [NoMachine on your laptop, Robot IP address]
 redirect_from:
   - /docs/tutorials/no-machine/
 ---
 
-> **MBot Classic (server setup) has no desktop**, so NoMachine does not apply. Use [VS Code]({{ site.baseurl }}/docs/guides/vscode/) or SSH instead.
+> **MBot Classic (headless setup) has no desktop**, so NoMachine does not apply. Use [VS Code]({{ site.baseurl }}/docs/guides/vscode/) or SSH instead.
 {: .warn}
 
 ## When to use NoMachine

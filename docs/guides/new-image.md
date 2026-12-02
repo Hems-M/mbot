@@ -1,6 +1,6 @@
 ---
-title: Build a new image (advanced)
-summary: "Start from the MBot base image and install the MBot code yourself. For staff and advanced users."
+title: Build a new image (Omni, advanced)
+summary: "Start from the MBot base image and install the MBot LCM software yourself. This is the software the MBot Omni uses. For staff and advanced users."
 redirect_from:
   - /docs/setup/new-image/
 ---
@@ -15,9 +15,9 @@ The base image is Raspberry Pi OS 12 (Bookworm) with the MBot system tools from 
 ## 1. Flash and configure
 
 1. Download the [MBot base image]({{ site.data.mbot.images.base }}) and flash it with Balena Etcher, the same as in [Flash the SD card]({{ site.baseurl }}/docs/omni/software/flash-sd-card/).
-2. Edit `mbot_config.txt` on the `bootfs` drive: set `mbot_hostname`, and home Wi-Fi or IP registry details if you use them. See [Edit the config file]({{ site.baseurl }}/docs/classic/software/configure/).
+2. Edit `mbot_config.txt` on the `bootfs` drive: set `mbot_hostname`, and home Wi-Fi if you use it. See [Edit the config file]({{ site.baseurl }}/docs/omni/software/configure/).
 3. Put the card in the Pi, turn it on and wait a few minutes. The first start is slow.
-4. Get the IP from the screen or the registry, and [connect with VS Code]({{ site.baseurl }}/docs/guides/vscode/).
+4. Get the IP from the screen, and [connect with VS Code]({{ site.baseurl }}/docs/guides/vscode/).
 {: .steps}
 
 > **Setting up a class fleet?** Use a naming pattern like `mbot-fleetname-XX`, and fill in `XX` for each robot.
@@ -105,7 +105,7 @@ cd ~/mbot_ws/
 wget https://github.com/mbot-project/mbot_autonomy_bins/archive/refs/tags/{{ v.mbot_autonomy }}.tar.gz
 tar -xvzf {{ v.mbot_autonomy }}.tar.gz
 cd mbot_autonomy_bins-{{ ma }}
-./install.sh -t DIFF    # MBot Classic. Use OMNI for the MBot Omni.
+./install.sh -t OMNI
 ```
 
 ## 3. Change the password
@@ -120,4 +120,4 @@ Type the current password, then the new one twice. You should see `passwd: passw
 
 ## 4. Test it
 
-[Calibrate and flash]({{ site.baseurl }}/docs/classic/software/calibrate/), then [drive with the web app]({{ site.baseurl }}/docs/guides/drive/).
+[Calibrate and flash]({{ site.baseurl }}/docs/omni/software/calibrate/), then [drive with the web app]({{ site.baseurl }}/docs/guides/drive/).

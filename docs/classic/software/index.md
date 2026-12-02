@@ -1,19 +1,18 @@
 ---
 title: MBot Classic software
-eyebrow: MBot Classic · Server setup
-summary: "Set up the robot with no desktop. You do everything from your laptop: a terminal over SSH and VS Code. No monitor, keyboard or NoMachine needed."
+summary: "Set up the robot with no desktop (headless). You do everything from your laptop: a terminal over SSH and VS Code. No monitor, keyboard or NoMachine needed."
 needs: [Built robot, microSD card and reader, Laptop with VS Code, Charged battery]
 redirect_from:
   - /docs/setup/
 ---
 
-## What "server setup" means
+## What "headless" means
 
-The robot runs Linux **without a desktop**. There are no windows on the robot. You control it from your laptop:
+The MBot Classic runs Ubuntu 24.04 and ROS 2 Jazzy **without a desktop**. There are no windows on the robot. You control it from your laptop:
 
 - a **terminal** on the robot over SSH, for commands
 - **VS Code** on your laptop, connected to the robot, for code
-- a **web browser**, for the MBot web app
+- a **web browser**, for Foxglove when you want to see the lidar, camera or plots
 
 With no desktop running, there is less to break and the robot uses less battery.
 
@@ -25,8 +24,8 @@ With no desktop running, there is less to break and the robot uses less battery.
   <li><a href="{{ '/docs/classic/software/first-boot/' | relative_url }}"><span class="path-num">3</span><span><span class="path-title">Turn on and connect</span><span class="path-text">Join the robot's hotspot and open a terminal on it.</span></span>{% include icon.html name="arrow-right" %}</a></li>
   <li><a href="{{ '/docs/classic/software/wifi/' | relative_url }}"><span class="path-num">4</span><span><span class="path-title">Join Wi-Fi</span><span class="path-text">One command connects the robot to MWireless.</span></span>{% include icon.html name="arrow-right" %}</a></li>
   <li><a href="{{ '/docs/classic/software/vscode/' | relative_url }}"><span class="path-num">5</span><span><span class="path-title">Connect with VS Code</span><span class="path-text">Open the robot's files and terminal on your laptop.</span></span>{% include icon.html name="arrow-right" %}</a></li>
-  <li><a href="{{ '/docs/classic/software/calibrate/' | relative_url }}"><span class="path-num">6</span><span><span class="path-title">Calibrate and flash</span><span class="path-text">Teach the control board your motors and load the firmware.</span></span>{% include icon.html name="arrow-right" %}</a></li>
-  <li><a href="{{ '/docs/classic/software/drive/' | relative_url }}"><span class="path-num">7</span><span><span class="path-title">Test drive</span><span class="path-text">Drive from your browser to check everything works.</span></span>{% include icon.html name="arrow-right" %}</a></li>
+  <li><a href="{{ '/docs/classic/software/calibrate/' | relative_url }}"><span class="path-num">6</span><span><span class="path-title">Calibrate and flash</span><span class="path-text">Build the ROS 2 firmware, calibrate, and load it.</span></span>{% include icon.html name="arrow-right" %}</a></li>
+  <li><a href="{{ '/docs/classic/software/drive/' | relative_url }}"><span class="path-num">7</span><span><span class="path-title">Test drive</span><span class="path-text">Drive with the keyboard to check everything works.</span></span>{% include icon.html name="arrow-right" %}</a></li>
 </ul>
 
 ## How the robot gets online
@@ -44,7 +43,7 @@ From then on, the robot joins MWireless by itself every time it starts.
 
 ## What is on the robot
 
-The tools you will use with the server setup, what each one does, and when to use it.
+The tools you will use on the Classic, what each one does, and when to use it.
 
 {% include features-table.html robot="classic" %}
 

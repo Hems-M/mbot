@@ -1,14 +1,15 @@
 # "What is on the robot" tables.
-# robots: which setup has the tool.  classic = Classic server setup (no desktop),
-#         omni = Omni desktop setup.
-# how: a short command or place. Shown as code.
+# robots: which setup has the tool.
+#   classic = MBot Classic headless setup (Ubuntu 24.04, ROS 2 Jazzy, no desktop)
+#   omni    = MBot Omni desktop setup (Raspberry Pi OS, LCM software, NoMachine)
+# how: the command or place you use it. Shown as code unless plain: true.
 
 groups:
   - title: Set up and network
     items:
       - name: Config file
         how: mbot_config.txt
-        what: A text file on the SD card. It holds the robot name, home Wi-Fi name and password, hotspot password and IP registry details.
+        what: A text file on the SD card. It holds the robot name, the hotspot password, and your home Wi-Fi name and password.
         when: Before the first start. Also when you rename the robot or change home Wi-Fi.
         robots: [classic, omni]
       - name: Robot hotspot
@@ -24,18 +25,13 @@ groups:
       - name: SecureW2 JoinNow
         how: sh SecureW2_JoinNow.run
         what: The UM setup script that joins MWireless. It needs the robot desktop, so you run it inside NoMachine.
-        when: Once, on the UM campus (Omni desktop setup).
+        when: Once, on the UM campus.
         robots: [omni]
       - name: OLED screen
         how: Screen on the robot
         plain: true
         what: Shows the robot name and its IP address.
         when: Every time you need the IP address.
-        robots: [classic, omni]
-      - name: IP registry
-        how: data/<robot-name>.json
-        what: The robot posts its IP address to a GitHub repository your course sets up.
-        when: Robots with no screen, or a whole class fleet.
         robots: [classic, omni]
 
   - title: Connect and work
@@ -55,7 +51,7 @@ groups:
         how: NoMachine app
         plain: true
         what: Shows the robot desktop on your laptop.
-        when: Only for tools that need a window. The Classic server setup has no desktop, so it does not use NoMachine.
+        when: Only for tools that need a window. The Classic has no desktop, so it does not use NoMachine.
         robots: [omni]
 
   - title: Firmware (control board)
@@ -65,61 +61,96 @@ groups:
         what: Copies a firmware file to the Pico on the control board.
         when: Calibrating, installing firmware, or running a motor or encoder test.
         robots: [classic, omni]
+      - name: Classic firmware
+        how: mbot_classic_ros.uf2
+        what: The ROS 2 firmware for the Classic. You build it on the robot from mbot_firmware_ros, together with the calibration and test files.
+        when: Right after calibration, and when the firmware code changes.
+        robots: [classic]
+      - name: Omni firmware
+        how: mbot_omni_*.uf2
+        what: The firmware for the Omni. You download it, together with the calibration and test files, from the firmware releases.
+        when: Right after calibration, and when a new firmware version is released.
+        robots: [omni]
       - name: Calibration file
-        how: mbot_calibrate_<type>.uf2
+        how: mbot_calibrate_*.uf2
         what: Spins the wheels to learn your motors and saves the results on the Pico.
         when: Once for a new robot, and after you change a motor, wheel or control board.
-        robots: [classic, omni]
-      - name: MBot firmware
-        how: mbot_<type>.uf2
-        what: The program that runs on the Pico every day. It drives the motors and reads the sensors.
-        when: Right after calibration, and when a new firmware version is released.
         robots: [classic, omni]
       - name: Motor and encoder tests
         how: mbot_*_test.uf2
         what: Small test programs that spin each motor or print encoder counts.
         when: When a wheel does not turn or the robot drives crooked.
         robots: [classic, omni]
+      - name: Serial monitor
+        how: sudo minicom -D /dev/mbot_debug -b 115200
+        what: Shows what the Pico prints, such as encoder counts and motor speeds.
+        when: To check that the firmware runs after flashing, and for the encoder test.
+        robots: [classic]
+      - name: Serial monitor
+        how: minicom -D /dev/mbot_tty
+        what: Shows what the Pico prints, such as encoder counts.
+        when: For the encoder test.
+        robots: [omni]
 
   - title: Drive and program
     items:
+      - name: Keyboard driving
+        how: ros2 run teleop_twist_keyboard teleop_twist_keyboard
+        what: Drives the robot from the keyboard in a terminal.
+        when: To test a new robot.
+        robots: [classic]
+      - name: ROS 2 command line
+        how: ros2 topic list
+        what: Lists, prints and sends ROS 2 data, for example odometry on /odom or the lidar on /scan.
+        when: To check that the robot software is running, and while you write ROS 2 code.
+        robots: [classic]
+      - name: Foxglove
+        how: ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+        what: Shows the lidar, camera, odometry and plots in your web browser. Nothing to install on your laptop.
+        when: Any time you want to see robot data. It replaces RViz and rqt, which need a desktop.
+        robots: [classic]
       - name: MBot web app
         how: http://<robot-ip>
         what: A web page served by the robot. Drive with the keyboard, make maps and see the lidar.
         when: To test a new robot and for mapping.
-        robots: [classic, omni]
+        robots: [omni]
       - name: MBot Bridge API
         how: "from mbot_bridge.api import MBot"
-        what: Simple C++ and Python functions to drive the robot and read lidar, odometry and SLAM pose.
-        when: When you write your own robot programs.
-        robots: [classic, omni]
+        what: Simple C++ and Python functions to drive the robot and read lidar, odometry and SLAM pose. Uses the LCM software.
+        when: When you write your own robot programs on the Omni.
+        robots: [omni]
       - name: Mapping (SLAM)
         how: mbot-slam.service
         what: Builds a map of the room from the lidar and finds where the robot is on it.
-        when: Mapping and localization labs.
-        robots: [classic, omni]
+        when: Mapping and localization from the web app.
+        robots: [omni]
 
   - title: Check and debug
     items:
+      - name: Service status
+        how: systemctl status mbot-microros-agent
+        what: Shows whether a background program is running, and its last messages.
+        when: When something on the robot does not respond.
+        robots: [classic]
+      - name: Live data
+        how: ros2 topic hz /odom
+        what: Shows how often a topic is updating. If it stops, the program behind it stopped.
+        when: To check that the control board and lidar are sending data.
+        robots: [classic]
       - name: Service tool
         how: mbot service status
         what: Lists, starts, stops and shows logs for the MBot background programs.
         when: When something on the robot does not respond.
-        robots: [classic, omni]
+        robots: [omni]
       - name: LCM spy (terminal)
         how: mbot lcm-spy
         what: Prints the live data channels (odometry, lidar, IMU) in the terminal.
-        when: To check that data is flowing, without a desktop.
-        robots: [classic, omni]
-      - name: LCM monitor (web)
-        how: http://<robot-ip>/spy
-        what: The same live channels, shown in your browser.
-        when: Same as LCM spy, if your image has it installed.
-        robots: [classic, omni]
+        when: To check that data is flowing.
+        robots: [omni]
       - name: LCM spy (window)
         how: lcm-spy
         what: The desktop version of LCM spy.
-        when: Only inside NoMachine. On the Classic server setup use the terminal or web version.
+        when: Inside NoMachine, when you prefer a window.
         robots: [omni]
       - name: System logs
         how: sudo journalctl -b
@@ -129,45 +160,62 @@ groups:
 
 # Background programs that start with the robot.
 services:
-  - name: mbot-start-network.service
-    what: Joins Wi-Fi, or starts the hotspot. Runs once at start.
-    check: Robot is not on Wi-Fi, or no hotspot appears.
-  - name: mbot-publish-info.service
-    what: Shows the IP on the screen and posts it to the IP registry. Runs once at start.
-    check: The screen or registry shows no IP.
-  - name: mbot-lcm-serial.service
-    what: Talks to the control board (Pico) over USB.
-    check: Wheels do not respond, or there is no odometry.
-  - name: mbot-rplidar-driver.service
-    what: Runs the lidar.
-    check: No lidar data, or mapping does not work.
-  - name: mbot-bridge.service
-    what: Runs the MBot Bridge server used by the API.
-    check: The API shows websocket errors.
-  - name: mbot-slam.service
-    what: Runs mapping and localization.
-    check: Mapping does not respond.
-  - name: mbot-motion-controller.service
-    what: Follows paths you send to the robot.
-    check: The robot does not follow a path correctly.
+  classic:
+    - name: mbot-start-network.service
+      what: Joins Wi-Fi, or starts the hotspot. Runs once at start.
+      check: Robot is not on Wi-Fi, or no hotspot appears.
+    - name: mbot-oled.service
+      what: Shows the robot name and IP address on the screen.
+      check: The screen stays blank or shows no IP.
+    - name: mbot-microros-agent.service
+      what: Connects the control board (Pico) to ROS 2. Starts when the Pico is plugged in.
+      check: Wheels do not respond, or /odom and the other firmware topics are missing.
+  omni:
+    - name: mbot-start-network.service
+      what: Joins Wi-Fi, or starts the hotspot. Runs once at start.
+      check: Robot is not on Wi-Fi, or no hotspot appears.
+    - name: mbot-publish-info.service
+      what: Writes the IP address to ip_out.txt on the SD card. Runs once at start.
+      check: ip_out.txt is missing or out of date.
+    - name: mbot-lcm-serial.service
+      what: Talks to the control board (Pico) over USB.
+      check: Wheels do not respond, or there is no odometry.
+    - name: mbot-rplidar-driver.service
+      what: Runs the lidar.
+      check: No lidar data, or mapping does not work.
+    - name: mbot-bridge.service
+      what: Runs the MBot Bridge server used by the API.
+      check: The API shows websocket errors.
+    - name: mbot-slam.service
+      what: Runs mapping and localization.
+      check: Mapping does not respond.
+    - name: mbot-motion-controller.service
+      what: Follows paths you send to the robot.
+      check: The robot does not follow a path correctly.
 
 # The two setups side by side.
 compare:
   - label: Robot
     classic: MBot Classic (Raspberry Pi 5)
     omni: MBot Omni (Raspberry Pi 4)
+  - label: Robot software
+    classic: Ubuntu 24.04 with ROS 2 Jazzy
+    omni: Raspberry Pi OS with the MBot LCM software
   - label: Desktop on the robot
     classic: "No. You work from your laptop over SSH."
     omni: "Yes. You can open it with NoMachine."
   - label: Join MWireless
     classic: sudo mwireless-setup in an SSH terminal
     omni: SecureW2 JoinNow script inside NoMachine
-  - label: Monitor or keyboard needed
-    classic: "No"
-    omni: "No (NoMachine is used instead)"
+  - label: Firmware
+    classic: Built on the robot from mbot_firmware_ros
+    omni: Downloaded from the mbot_firmware releases
+  - label: Test drive
+    classic: teleop_twist_keyboard in a terminal
+    omni: MBot web app in the browser
+  - label: See robot data
+    classic: Foxglove in the browser, ros2 topic commands
+    omni: Web app, mbot lcm-spy
   - label: Main way to work
     classic: VS Code Remote-SSH
     omni: VS Code Remote-SSH, NoMachine when you need a window
-  - label: Battery use
-    classic: Lower, no desktop running
-    omni: Higher, desktop always running

@@ -1,9 +1,12 @@
 ---
-title: Command line tools
-summary: "The mbot command checks background services and shows live robot data, all from a terminal. Works with no desktop."
+title: Command line tools (Omni)
+summary: "The mbot command checks background services and shows live LCM data on the MBot Omni, all from a terminal."
 redirect_from:
   - /docs/tutorials/mbot-cli-tool/
 ---
+
+> **MBot Omni only.** The `mbot` command and LCM spy are part of the LCM software on the Omni. They do not exist on the MBot Classic. The MBot Classic runs ROS 2 instead; see [ROS 2 tools (Classic)]({{ site.baseurl }}/docs/guides/ros2-tools/).
+{: .note}
 
 Type `mbot` in a terminal on the robot to see the tools. Press <kbd>Tab</kbd> after `mbot ` to list them.
 

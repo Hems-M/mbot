@@ -6,4 +6,4 @@ needs: [Laptop and robot on the same network, Robot IP address]
 
 Use the IP address from the robot's screen. Not sure? See [Find your robot's IP]({{ site.baseurl }}/docs/guides/find-ip/). On the hotspot, the address is `{{ site.data.mbot.hotspot_ip }}`.
 
-{% include steps/vscode.md %}
+{% include steps/vscode.md robot="classic" %}

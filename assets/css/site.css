@@ -532,3 +532,16 @@ a.card:hover { border-color: var(--maize-line); box-shadow: var(--shadow-lg); tr
   .site-header, .sidebar, .toc, .pager, .site-footer, .copy-btn { display: none !important; }
   .doc-shell, .doc-main { display: block; padding: 0; }
 }
+
+/* University of Michigan Robotics logo in the header and footer */
+.brand-logo { display: block; height: 30px; width: auto; }
+.brand-divider { width: 1px; height: 26px; background: rgba(255, 255, 255, .35); }
+.brand-small .brand-divider { background: var(--border-strong); }
+.brand-small .brand-logo { height: 26px; }
+.logo-on-dark { display: none; }
+[data-theme="dark"] .logo-on-light { display: none; }
+[data-theme="dark"] .logo-on-dark { display: block; }
+@media (max-width: 480px) { .site-header .brand-logo { height: 24px; } .site-header .brand-divider { height: 20px; } }
+
+/* Keep code text clear of the Copy button: the button gets its own row */
+.doc-body pre.has-copy { padding-top: 40px; }

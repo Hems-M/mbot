@@ -15,7 +15,7 @@ summary: "Start the robot, join its hotspot from your laptop, and open a termina
 The robot cannot join MWireless yet, so it makes its own Wi-Fi network.
 
 1. On your laptop, open the Wi-Fi list.
-2. Find the network called **`<robot-name>-AP`**, for example `mbot-rob550-07-AP`.
+2. Find the network called **`<robot-name>-AP`**, for example `mbot-0000-AP`.
 3. Join it. The password is **`{{ site.data.mbot.hotspot_password }}`** (or the `mbot_ap_password` you set in the config file).
 {: .steps}
 
@@ -36,7 +36,7 @@ The robot cannot join MWireless yet, so it makes its own Wi-Fi network.
 4. Type the password: `{{ site.data.mbot.password }}`. Nothing shows while you type. That is normal.
 {: .steps}
 
-**It worked if** your prompt changes to something like `mbot@mbot-rob550-07:~$`. Every command you type now runs on the robot.
+**It worked if** your prompt changes to something like `mbot@mbot-0000:~$`. Every command you type now runs on the robot.
 
 > **Did not connect?** Try the robot's name instead of the number: `ssh {{ site.data.mbot.user }}@<robot-name>.local`
 {: .tip}
