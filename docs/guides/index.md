@@ -21,6 +21,8 @@ redirect_from:
 ## MBot Classic (ROS 2)
 
 <div class="cards">
+  <a class="card" href="{{ '/docs/guides/dashboard/' | relative_url }}"><span class="card-icon">{% include icon.html name="robot" %}</span><span class="card-title">Robot dashboard</span><p class="card-text">Drive, lidar, camera and battery in your browser.</p></a>
+  <a class="card" href="{{ '/docs/guides/mbot-doctor/' | relative_url }}"><span class="card-icon">{% include icon.html name="tool" %}</span><span class="card-title">Check-up with mbot doctor</span><p class="card-text">One command checks the whole robot.</p></a>
   <a class="card" href="{{ '/docs/guides/ros2-tools/' | relative_url }}"><span class="card-icon">{% include icon.html name="terminal" %}</span><span class="card-title">ROS 2 tools</span><p class="card-text">Topics, keyboard driving, Foxglove, lidar power and more.</p></a>
 </div>
 

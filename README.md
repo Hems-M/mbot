@@ -60,6 +60,7 @@ Helpers you can use in a page:
 | A list followed by `{: .checklist}` | Check marks |
 | A table followed by `{: .parts}` | Parts table (count column centered) |
 | `{% include gallery.html dir="/assets/images/x/" files="a.jpg,b.jpg" captions="A|B" %}` | Image row. Click to enlarge. `size="md"` or `size="one"` for bigger images. |
+| `{% include clip.html file="x.mp4" poster="x.jpg" caption="Text" %}` | Short screen recording from `assets/videos/` (no sound). Keep clips small: about 1200 px wide, H.264 MP4. Blur IP addresses and logins before adding. |
 | `{% include firmware-picker.html robot="classic" %}` | Firmware picker |
 | `{% include features-table.html robot="classic" %}` | "What is on the robot" table |
 

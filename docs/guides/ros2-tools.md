@@ -8,6 +8,9 @@ summary: "The everyday commands for the MBot Classic: check topics, drive, see d
 
 Run every command below in a terminal **on the robot** (VS Code terminal or SSH).
 
+> **Just want a quick look?** The [robot dashboard]({{ site.baseurl }}/docs/guides/dashboard/) shows the lidar, camera and battery in your browser with nothing to start. [`mbot doctor`]({{ site.baseurl }}/docs/guides/mbot-doctor/) checks every part of the robot at once. Use the commands below when you need the ROS 2 details.
+{: .tip}
+
 ## Check the robot is talking
 
 | Command | What it shows |

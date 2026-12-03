@@ -112,6 +112,10 @@
       url: /docs/guides/firmware/
     - title: The control board
       url: /docs/guides/control-board/
+    - title: Robot dashboard (Classic)
+      url: /docs/guides/dashboard/
+    - title: Check-up with mbot doctor (Classic)
+      url: /docs/guides/mbot-doctor/
     - title: ROS 2 tools (Classic)
       url: /docs/guides/ros2-tools/
     - title: Connect with NoMachine (Omni)

@@ -35,8 +35,9 @@ These programs start by themselves when the robot turns on. If something stops w
 | Write and run code | VS Code Remote-SSH | VS Code Remote-SSH |
 | Get the robot on campus Wi-Fi | `sudo mwireless-setup` | SecureW2 JoinNow in NoMachine |
 | Change the robot name or home Wi-Fi | `mbot_config.txt` on the SD card | `mbot_config.txt` on the SD card |
-| Check the robot quickly works | `teleop_twist_keyboard` | The MBot web app |
-| See sensor data | Foxglove, `ros2 topic echo` | `mbot lcm-spy`, the web app |
+| Check the robot quickly works | `mbot doctor`, then drive from the robot dashboard | The MBot web app |
+| See sensor data | The robot dashboard, Foxglove, `ros2 topic echo` | `mbot lcm-spy`, the web app |
+| Find out what is wrong | `mbot doctor` | `mbot service status` |
 | See if a background program is running | `systemctl status <name>` | `mbot service status` |
 | Load firmware | `sudo mbot-upload-firmware flash <file>.uf2` | `sudo mbot-upload-firmware flash <file>.uf2` |
-| Get help from course staff | Save `sudo journalctl -b` to a file and send it | Save `sudo journalctl -b` to a file and send it |
+| Get help from course staff | Run `mbot doctor` and tell them what it shows. Save `sudo journalctl -b` to a file and send it | Save `sudo journalctl -b` to a file and send it |

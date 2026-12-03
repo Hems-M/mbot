@@ -5,7 +5,7 @@ redirect_from:
   - /docs/tutorials/get-ip/
 ---
 
-An IP address looks like four numbers with dots, for example `10.1.2.3`. You need it for SSH, VS Code, Foxglove (Classic) and the web app (Omni).
+An IP address looks like four numbers with dots, for example `10.1.2.3`. You need it for SSH, VS Code, the robot dashboard and Foxglove (Classic), and the web app (Omni).
 
 > **The IP can change.** Check it each time you start working.
 {: .tip}

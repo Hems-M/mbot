@@ -36,6 +36,22 @@ groups:
 
   - title: Connect and work
     items:
+      - name: Welcome message
+        how: Shown when you log in with SSH
+        plain: true
+        what: Shows the robot name, IP address, image build, whether the control board is connected, and the main MBot commands.
+        when: Every time you log in. A quick first check.
+        robots: [classic]
+      - name: MBot commands
+        how: mbot
+        what: Lists all MBot commands. They all start with mbot, for example mbot setup and mbot doctor.
+        when: When you forget a command.
+        robots: [classic]
+      - name: Setup helper
+        how: mbot setup
+        what: Sets the robot name, the password and MWireless in one place.
+        when: First setup, or when you rename the robot.
+        robots: [classic]
       - name: SSH
         how: ssh mbot@<robot-ip>
         what: Opens a terminal on the robot from your laptop.
@@ -94,6 +110,11 @@ groups:
 
   - title: Drive and program
     items:
+      - name: Robot dashboard
+        how: http://<robot-ip>
+        what: A web page served by the robot. Drive with the keyboard or buttons, and see the lidar, camera, battery, Wi-Fi and temperature.
+        when: To test a new robot, and for a quick look at the sensors. Nothing to install on your laptop.
+        robots: [classic]
       - name: Keyboard driving
         how: ros2 run teleop_twist_keyboard teleop_twist_keyboard
         what: Drives the robot from the keyboard in a terminal.
@@ -127,6 +148,11 @@ groups:
 
   - title: Check and debug
     items:
+      - name: Check-up
+        how: mbot doctor
+        what: Checks the Pi, network, control board, lidar, camera and screen, and shows what is good and what to fix.
+        when: First thing when something does not work, and before you ask course staff for help.
+        robots: [classic]
       - name: Service status
         how: systemctl status mbot-microros-agent
         what: Shows whether a background program is running, and its last messages.
@@ -211,11 +237,14 @@ compare:
     classic: Built on the robot from mbot_firmware_ros
     omni: Downloaded from the mbot_firmware releases
   - label: Test drive
-    classic: teleop_twist_keyboard in a terminal
+    classic: Robot dashboard in the browser, or teleop_twist_keyboard in a terminal
     omni: MBot web app in the browser
   - label: See robot data
-    classic: Foxglove in the browser, ros2 topic commands
+    classic: Robot dashboard and Foxglove in the browser, ros2 topic commands
     omni: Web app, mbot lcm-spy
+  - label: Check the whole robot
+    classic: mbot doctor
+    omni: mbot service status
   - label: Main way to work
     classic: VS Code Remote-SSH
     omni: VS Code Remote-SSH, NoMachine when you need a window

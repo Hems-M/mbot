@@ -12,7 +12,7 @@ The MBot Classic runs Ubuntu 24.04 and ROS 2 Jazzy **without a desktop**. There 
 
 - a **terminal** on the robot over SSH, for commands
 - **VS Code** on your laptop, connected to the robot, for code
-- a **web browser**, for Foxglove when you want to see the lidar, camera or plots
+- a **web browser**, for the [robot dashboard]({{ site.baseurl }}/docs/guides/dashboard/) (drive, lidar, camera, battery) and for Foxglove
 
 With no desktop running, there is less to break and the robot uses less battery.
 
@@ -25,7 +25,7 @@ With no desktop running, there is less to break and the robot uses less battery.
   <li><a href="{{ '/docs/classic/software/wifi/' | relative_url }}"><span class="path-num">4</span><span><span class="path-title">Join Wi-Fi</span><span class="path-text">One command connects the robot to MWireless.</span></span>{% include icon.html name="arrow-right" %}</a></li>
   <li><a href="{{ '/docs/classic/software/vscode/' | relative_url }}"><span class="path-num">5</span><span><span class="path-title">Connect with VS Code</span><span class="path-text">Open the robot's files and terminal on your laptop.</span></span>{% include icon.html name="arrow-right" %}</a></li>
   <li><a href="{{ '/docs/classic/software/calibrate/' | relative_url }}"><span class="path-num">6</span><span><span class="path-title">Calibrate and flash</span><span class="path-text">Build the ROS 2 firmware, calibrate, and load it.</span></span>{% include icon.html name="arrow-right" %}</a></li>
-  <li><a href="{{ '/docs/classic/software/drive/' | relative_url }}"><span class="path-num">7</span><span><span class="path-title">Test drive</span><span class="path-text">Drive with the keyboard to check everything works.</span></span>{% include icon.html name="arrow-right" %}</a></li>
+  <li><a href="{{ '/docs/classic/software/drive/' | relative_url }}"><span class="path-num">7</span><span><span class="path-title">Test drive</span><span class="path-text">Check with mbot doctor, then drive from the dashboard.</span></span>{% include icon.html name="arrow-right" %}</a></li>
 </ul>
 
 ## How the robot gets online

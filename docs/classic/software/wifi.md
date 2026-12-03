@@ -18,13 +18,17 @@ needs: [Your uniqname and UM password, SSH terminal on the robot (step 3)]
    ```bash
    sudo mwireless-setup
    ```
-   If it asks for a password first, that is the robot password: `{{ site.data.mbot.password }}`
-2. Type your **uniqname** when asked.
-3. Type your **UM password** when asked. Nothing shows while you type.
-4. The robot turns off its hotspot and joins MWireless. **Your SSH window stops responding.** This is expected: the hotspot you were on is gone. Close the window.
-5. Join your laptop back to **MWireless**.
-6. Look at the robot's screen. After a short wait it shows the robot's **new IP address**. Write it down.
+   If it asks `[sudo] password for mbot:`, that is the robot password: `{{ site.data.mbot.password }}`
+2. The tool shows four steps. **Step 1** (system check) and **Step 2** (clock and certificates) run by themselves. Each shows a ✓ when it passes.
+3. **Step 3, course account.** At `U-M uniqname`, type the uniqname your course tells you to use (the example in the prompt is a course account such as `rob550xx`). Ask course staff if you are not sure which one.
+4. At **PASSWORD**, type the UM password for that uniqname. At **AGAIN**, type it once more. Nothing shows while you type.
+5. Check the **Identity** line shows the right `uniqname@umich.edu`. Read the **HEADS-UP** box, then type `Y` and press Enter at `Continue? [Y/n]`.
+6. **Step 4, connect.** The robot turns off its hotspot and joins MWireless. **Your SSH window freezes or closes after about 5 seconds.** This is expected: the hotspot you were on is gone. Close the window.
+7. Join your laptop back to **MWireless**.
+8. Look at the robot's screen. After a short wait it shows the robot's **new campus IP address**. Write it down.
 {: .steps}
+
+{% include clip.html file="mwireless-setup.mp4" poster="mwireless-setup.jpg" caption="sudo mwireless-setup from the robot's hotspot. The uniqname and identity are blurred. The video ends when the SSH session drops, which is expected." %}
 
 **It worked if** the screen shows an IP address and you can connect with it:
 
@@ -43,7 +47,7 @@ The robot saves your login, so it joins MWireless by itself every time it starts
 
 ## If it did not work
 
-> **Wrong password?** The tool tries **only once**, so a typo does not lock your UM account. Then it turns the hotspot back on. Join `<robot-name>-AP` again, connect with `ssh {{ site.data.mbot.user }}@{{ site.data.mbot.hotspot_ip }}`, and run `sudo mwireless-setup` again.
+> **Wrong password?** The tool tries **only once**, so a typo does not lock your UM account. Then it turns the hotspot back on within 1 to 2 minutes. Join `<robot-name>-AP` again, connect with `ssh {{ site.data.mbot.user }}@{{ site.data.mbot.hotspot_ip }}`, run `sudo mwireless-setup --status` to see what happened, then run `sudo mwireless-setup` again.
 {: .warn}
 
 - **No IP on the screen after a few minutes:** restart the robot. If the hotspot comes back, connect to it and run `sudo mwireless-setup --diagnose`.

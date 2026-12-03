@@ -4,6 +4,9 @@ eyebrow: Help · MBot Classic
 summary: "Fixes for the MBot Classic headless setup (Ubuntu 24.04, ROS 2 Jazzy). Find your problem in the table."
 ---
 
+> **Run `mbot doctor` first.** In a terminal on the robot, run `mbot doctor`. It checks the Pi, network, control board, lidar, camera and screen, and shows which part needs attention. See [Check-up with mbot doctor]({{ site.baseurl }}/docs/guides/mbot-doctor/).
+{: .tip}
+
 ## Find your problem
 
 | What you see | Go to |
@@ -14,12 +17,13 @@ summary: "Fixes for the MBot Classic headless setup (Ubuntu 24.04, ROS 2 Jazzy).
 | Driving works, then stops, then works again | [The control board keeps disconnecting](#disconnecting) |
 | Robot is not on Wi-Fi, no IP on the screen, or SSH does not connect | [Network problems](#network) |
 | Something on the robot does not respond | [Check a service](#check-a-service) |
+| The dashboard at `http://<robot-ip>` does not open | [Robot dashboard: if it does not open]({{ site.baseurl }}/docs/guides/dashboard/#if-the-dashboard-does-not-open) |
 | Pi does not start, red light flashing | [The Pi will not start]({{ site.baseurl }}/docs/help/classic/hardware/#pi-will-not-start) |
 
 <a id="not-driving"></a>
 ## My robot is not driving
 
-The wheels do not turn when you run `teleop_twist_keyboard`.
+The wheels do not turn when you drive from the dashboard or with `teleop_twist_keyboard`.
 
 1. **Did you flash the firmware?** The robot only drives after [calibrate and flash]({{ site.baseurl }}/docs/classic/software/calibrate/). The flash must finish **with no errors**.
 2. **Is the control board talking to ROS 2?** Run `ros2 topic list`. You should see `/odom`, `/imu`, `/encoders` and `/motor_vel`. If they are missing, check the [micro-ROS agent service](#check-a-service) and that `/dev/mbot_microros` exists (`ls /dev/mbot_*`).
@@ -27,7 +31,7 @@ The wheels do not turn when you run `teleop_twist_keyboard`.
    - a USB cable from the Raspberry Pi (USB-A) to the Pico on the control board (USB-C)
    - the "Y" power cable from the battery to the control board barrel jack
 4. **Is the battery on and charged?**
-5. **Is the terminal selected?** `teleop_twist_keyboard` only reads keys while its terminal is selected. Click inside it.
+5. **Is the terminal or page selected?** `teleop_twist_keyboard` only reads keys while its terminal is selected, and the dashboard only while its page is selected. Click inside it.
 {: .steps}
 
 > **Still not driving?** Open `sudo minicom -D /dev/mbot_debug -b 115200`. If the status table does not appear, the firmware is not running: flash it again. You may need a new USB cable or a new Pico. See [Check the control board]({{ site.baseurl }}/docs/help/classic/hardware/#control-board).
