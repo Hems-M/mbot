@@ -27,7 +27,7 @@ Download both files **onto the robot**. In the VS Code terminal (connected to th
 
 The Pico restarts by itself and starts calibrating. The robot spins on the spot, first one way and then the other. **Do not touch it** until it stops.
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Fl2M0zanTJc" title="MBot Omni calibration" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Fl2M0zanTJc?autoplay=1&mute=1&loop=1&playlist=Fl2M0zanTJc&playsinline=1&rel=0" title="MBot Omni calibration" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 > **Error: "No accessible RP2040 devices in BOOTSEL mode were found"**
 >
@@ -46,7 +46,10 @@ The calibration numbers are now saved on the Pico. Load the everyday firmware:
 
 **It worked if** the command finishes with no errors.
 
-> **When to calibrate again:** after you change a motor, a wheel or the control board, or when a new firmware version comes out.
+> **You only do this once.** The firmware stays on the Pico, even when the robot is off. Each time the robot starts, the firmware runs and the robot software connects to it by itself. You do not flash again after a restart.
+{: .note}
+
+> **When to calibrate and flash again:** only after you change a motor, a wheel or the control board, or when a new firmware version comes out. After you run a motor or encoder test, flash the everyday firmware again.
 {: .tip}
 
 > **Older firmware versions** are on the [firmware releases page]({{ site.data.mbot.firmware_releases }}).

@@ -3,10 +3,6 @@ title: What is on the robot
 summary: "Every tool on the MBot, in one place: what it does and when to use it. The Classic and the Omni run different software, so each has its own list."
 ---
 
-## The two setups side by side
-
-{% include compare-table.html %}
-
 ## MBot Classic (headless setup)
 
 {% include features-table.html robot="classic" %}

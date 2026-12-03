@@ -1,26 +1,23 @@
 ---
 title: MBot Classic software
-summary: "Set up the robot with no desktop (headless). You do everything from your laptop: a terminal over SSH and VS Code. No monitor, keyboard or NoMachine needed."
-needs: [Built robot, microSD card and reader, Laptop with VS Code, Charged battery]
+summary: "Set up the MBot Classic from your laptop: a terminal over SSH, VS Code, and the robot dashboard in your browser."
 redirect_from:
   - /docs/setup/
 ---
 
-## What "headless" means
+## How you work with the robot
 
-The MBot Classic runs Ubuntu 24.04 and ROS 2 Jazzy **without a desktop**. There are no windows on the robot. You control it from your laptop:
+The MBot Classic runs Ubuntu 24.04 with ROS 2 Jazzy. You use it from your laptop:
 
 - a **terminal** on the robot over SSH, for commands
 - **VS Code** on your laptop, connected to the robot, for code
 - a **web browser**, for the [robot dashboard]({{ site.baseurl }}/docs/guides/dashboard/) (drive, lidar, camera, battery) and for Foxglove
 
-With no desktop running, there is less to break and the robot uses less battery.
-
 ## The steps
 
 <ul class="path-list">
-  <li><a href="{{ '/docs/classic/software/flash-sd-card/' | relative_url }}"><span class="path-num">1</span><span><span class="path-title">Flash the SD card</span><span class="path-text">Copy the MBot image onto the card.</span></span>{% include icon.html name="arrow-right" %}</a></li>
-  <li><a href="{{ '/docs/classic/software/configure/' | relative_url }}"><span class="path-num">2</span><span><span class="path-title">Edit the config file</span><span class="path-text">Give the robot its name.</span></span>{% include icon.html name="arrow-right" %}</a></li>
+  <li><a href="{{ '/docs/classic/software/flash-sd-card/' | relative_url }}"><span class="path-num">1</span><span><span class="path-title">Flash the SD card</span><span class="path-text">Copy the MBot Classic image onto the card.</span></span>{% include icon.html name="arrow-right" %}</a></li>
+  <li><a href="{{ '/docs/classic/software/configure/' | relative_url }}"><span class="path-num">2</span><span><span class="path-title">Edit the config file</span><span class="path-text">Set the robot's name and Wi-Fi.</span></span>{% include icon.html name="arrow-right" %}</a></li>
   <li><a href="{{ '/docs/classic/software/first-boot/' | relative_url }}"><span class="path-num">3</span><span><span class="path-title">Turn on and connect</span><span class="path-text">Join the robot's hotspot and open a terminal on it.</span></span>{% include icon.html name="arrow-right" %}</a></li>
   <li><a href="{{ '/docs/classic/software/wifi/' | relative_url }}"><span class="path-num">4</span><span><span class="path-title">Join Wi-Fi</span><span class="path-text">One command connects the robot to MWireless.</span></span>{% include icon.html name="arrow-right" %}</a></li>
   <li><a href="{{ '/docs/classic/software/vscode/' | relative_url }}"><span class="path-num">5</span><span><span class="path-title">Connect with VS Code</span><span class="path-text">Open the robot's files and terminal on your laptop.</span></span>{% include icon.html name="arrow-right" %}</a></li>

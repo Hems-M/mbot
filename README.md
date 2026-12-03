@@ -12,7 +12,7 @@ Home (index.html)
 │   ├── Robot basics (docs/basics.md)
 │   ├── MBot Classic (docs/classic/)
 │   │   ├── Hardware  (docs/classic/hardware/)  5 steps
-│   │   └── Software  (docs/classic/software/)  7 steps, headless setup (no desktop)
+│   │   └── Software  (docs/classic/software/)  7 steps, headless setup
 │   ├── MBot Omni (docs/omni/)
 │   │   ├── Hardware  (docs/omni/hardware/)     6 steps
 │   │   └── Software  (docs/omni/software/)     7 steps, desktop setup with NoMachine

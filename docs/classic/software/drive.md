@@ -63,13 +63,13 @@ Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to quit.
 
 ## 4. See the robot's data (optional)
 
-The [dashboard]({{ site.baseurl }}/docs/guides/dashboard/) already shows the lidar, camera and battery. For plots, the raw ROS 2 topics and the full robot model, use [Foxglove]({{ site.baseurl }}/docs/guides/ros2-tools/#foxglove) in your web browser. Neither needs a desktop on the robot.
+The [dashboard]({{ site.baseurl }}/docs/guides/dashboard/) already shows the lidar, camera and battery. For plots, the raw ROS 2 topics and the full robot model, use [Foxglove]({{ site.baseurl }}/docs/guides/ros2-tools/#foxglove) in your web browser.
 
 ## You are set up
 
 <div class="cards">
   <a class="card" href="{{ '/docs/guides/dashboard/' | relative_url }}"><span class="card-title">Robot dashboard</span><p class="card-text">Drive, lidar, camera and battery in your browser.</p></a>
-  <a class="card" href="{{ '/docs/guides/ros2-tools/' | relative_url }}"><span class="card-title">ROS 2 tools</span><p class="card-text">Topics, services, Foxglove and handy commands for the Classic.</p></a>
+  <a class="card" href="{{ '/docs/guides/ros2-tools/' | relative_url }}"><span class="card-title">ROS 2 tools</span><p class="card-text">Topics, services, Foxglove and other useful commands for the Classic.</p></a>
   <a class="card" href="{{ '/docs/guides/software-features/' | relative_url }}"><span class="card-title">What is on the robot</span><p class="card-text">Every tool and when to use it.</p></a>
   <a class="card" href="{{ '/docs/help/classic/' | relative_url }}"><span class="card-title">Classic help</span><p class="card-text">Fixes for common problems.</p></a>
 </div>

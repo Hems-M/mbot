@@ -54,4 +54,4 @@ Turn on **Drive Mode** and drive slowly around the room until the map has no gap
 
 ## Video
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/LzMrtliWKR8" title="Mapping with the MBot web app" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/LzMrtliWKR8?autoplay=1&mute=1&loop=1&playlist=LzMrtliWKR8&playsinline=1&rel=0" title="Mapping with the MBot web app" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>

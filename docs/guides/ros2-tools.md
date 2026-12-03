@@ -1,6 +1,6 @@
 ---
 title: ROS 2 tools (Classic)
-summary: "The everyday commands for the MBot Classic: check topics, drive, see data in Foxglove, and turn the lidar on and off. All from a terminal, no desktop needed."
+summary: "The everyday commands for the MBot Classic: check topics, drive, see data in Foxglove, and turn the lidar on and off."
 ---
 
 > **MBot Classic only.** The Classic runs ROS 2 Jazzy on Ubuntu 24.04. The Omni runs the older LCM software and uses the [command line tools]({{ site.baseurl }}/docs/guides/cli-tools/) and the [MBot web app]({{ site.baseurl }}/docs/guides/drive/) instead.
@@ -77,7 +77,7 @@ A warning like `1 package had stderr output: sllidar_ros2` during the build is n
 
 ## Foxglove
 
-**Foxglove** shows robot data (lidar, camera, odometry, plots, the robot model) in your **web browser**. It runs on your laptop and talks to a small program on the robot, so the robot does not need a desktop. Use it instead of RViz or rqt.
+**Foxglove** shows robot data (lidar, camera, odometry, plots, the robot model) in your **web browser**. It runs on your laptop and talks to a small program on the robot (the Foxglove bridge). Use it instead of RViz or rqt.
 
 1. If it is not installed yet, install the bridge on the robot:
    ```bash
@@ -96,7 +96,7 @@ A warning like `1 package had stderr output: sllidar_ros2` during the build is n
 5. Choose **Open connection → Foxglove WebSocket**. Replace `localhost` with your robot's IP address, keep port `8765`, and click **Open**.
 {: .steps}
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/xWfMV1e5gKg" title="Foxglove with the MBot" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/xWfMV1e5gKg?autoplay=1&mute=1&loop=1&playlist=xWfMV1e5gKg&playsinline=1&rel=0" title="Foxglove with the MBot" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ## Test the camera
 

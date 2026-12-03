@@ -18,7 +18,7 @@
 During calibration, the robot spins each wheel and reads its encoder. If the encoder does not count, calibration thinks the wheel is not moving and turns that motor up very high. The result is one wheel that is much too fast.
 {%- if r == "omni" %}
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/4Az8Z5rkhyI" title="MBot Omni with a bad encoder: the back wheel spins too fast" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/4Az8Z5rkhyI?autoplay=1&mute=1&loop=1&playlist=4Az8Z5rkhyI&playsinline=1&rel=0" title="MBot Omni with a bad encoder: the back wheel spins too fast" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 A good calibration spins the robot on the spot, first one way and then the other ([video](https://youtu.be/Fl2M0zanTJc)). Anything else points to a hardware problem.
 {%- else %}

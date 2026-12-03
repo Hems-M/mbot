@@ -21,7 +21,7 @@ redirect_from:
   <div class="card">
     <div class="card-img"><img src="{{ '/assets/images/mbot-no-bkg.png' | relative_url }}" alt="MBot Classic"></div>
     <span class="card-title">MBot Classic</span>
-    <p class="card-text">Two wheels and a caster, Raspberry Pi 5. Software uses the <strong>headless setup</strong>: no desktop on the robot.</p>
+    <p class="card-text">Two wheels and a caster, Raspberry Pi 5. Software uses the <strong>headless setup</strong>.</p>
     <div class="btn-row">
       <a class="btn btn-ghost" href="{{ '/docs/classic/hardware/' | relative_url }}">Hardware</a>
       <a class="btn btn-blue" href="{{ '/docs/classic/software/' | relative_url }}">Software</a>
@@ -37,10 +37,6 @@ redirect_from:
     </div>
   </div>
 </div>
-
-### The two software setups
-
-{% include compare-table.html %}
 
 ## For every robot
 

@@ -8,14 +8,9 @@ redirect_from:
 
 ## 1. Download the image
 
-{% if site.data.mbot.images.classic_headless != "" -%}
-<div class="btn-row"><a class="btn btn-maize" href="{{ site.data.mbot.images.classic_headless }}">{% include icon.html name="download" %} Download the MBot Classic headless image</a></div>
-{%- else -%}
-> **Get the image link from course staff.** The MBot Classic headless image (no desktop) is shared by your course. It is a large file that ends in `.img.gz`. You do not need to unzip it.
-{: .tip}
-{%- endif %}
+<div class="btn-row"><a class="btn btn-maize" href="{{ site.data.mbot.images.classic_headless }}">{% include icon.html name="download" %} Download the MBot Classic image</a></div>
 
-The file is large and can take a while to download.
+The link opens a Dropbox folder. Download the image file in it. It is large and can take a while. You do not need to unzip it: Balena Etcher reads it as it is.
 
 ## 2. Flash it with Balena Etcher
 

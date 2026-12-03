@@ -3,6 +3,7 @@
   robot: classic or omni to show only that setup's tools. Leave out to show all,
          with a column that says which setup has each tool.
   group: optional, show only the group with this title.
+In _data/features.yml, use hows: [a, b] instead of how: to list several exact names.
 {%- endcomment -%}
 {%- assign robot = include.robot -%}
 {%- for g in site.data.features.groups -%}
@@ -19,7 +20,7 @@
     {%- for it in g.items -%}
       {%- if robot -%}{%- unless it.robots contains robot -%}{%- continue -%}{%- endunless -%}{%- endif %}
       <tr>
-        <th scope="row" data-label="Tool"><span class="ft-name">{{ it.name }}</span>{% if it.plain %}<span class="ft-how ft-plain">{{ it.how }}</span>{% else %}<code class="ft-how">{{ it.how | escape }}</code>{% endif %}</th>
+        <th scope="row" data-label="Tool"><span class="ft-name">{{ it.name }}</span>{% if it.hows %}{% for h in it.hows %}<code class="ft-how">{{ h | escape | replace: "_", "_<wbr>" }}</code>{% endfor %}{% elsif it.plain %}<span class="ft-how ft-plain">{{ it.how }}</span>{% else %}<code class="ft-how">{{ it.how | escape | replace: "_", "_<wbr>" }}</code>{% endif %}</th>
         <td data-label="What it does">{{ it.what }}</td>
         <td data-label="When to use it">{{ it.when }}</td>
         {%- unless robot %}

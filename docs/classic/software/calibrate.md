@@ -1,6 +1,6 @@
 ---
 title: Calibrate and flash
-summary: "Build the firmware on the robot, teach the control board your motors, then load the firmware. You need the robot on the floor for this."
+summary: "Build the firmware on the robot, calibrate the motors, then load the firmware. You need the robot on the floor for this."
 redirect_from:
   - /docs/setup/03-calibration/
 ---
@@ -53,7 +53,7 @@ sudo mbot-upload-firmware flash mbot_calibrate_classic.uf2
 
 The Pico restarts by itself and starts calibrating. **Do not touch the robot** until it stops. This is what a good calibration looks like:
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/iIghZzf8ZQY" title="MBot Classic calibration" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/iIghZzf8ZQY?autoplay=1&mute=1&loop=1&playlist=iIghZzf8ZQY&playsinline=1&rel=0" title="MBot Classic calibration" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 > **Error: "No accessible RP-series devices in BOOTSEL mode were found"**
 >
@@ -71,6 +71,9 @@ The calibration numbers are now saved on the Pico. Load the everyday firmware:
    ```
 {: .steps}
 
+> **You only do this once.** The firmware stays on the Pico, even when the robot is off. Each time the robot starts, the firmware runs and the micro-ROS agent connects it to ROS 2 by itself. You do not flash again after a restart.
+{: .note}
+
 ## 4. Check it worked
 
 The Pico prints a status table you can read with **minicom**, a serial monitor:
@@ -86,5 +89,5 @@ You should see a table with encoder counts and motor speeds. Turn a wheel by han
 
 To quit minicom, press <kbd>Ctrl</kbd>+<kbd>A</kbd>, then <kbd>X</kbd>, then <kbd>Enter</kbd>.
 
-> **When to calibrate again:** after you change a motor, a wheel or the control board, or when the firmware code changes.
+> **When to calibrate and flash again:** only after you change a motor, a wheel or the control board, or when the firmware code changes. After you run a motor or encoder test, flash `mbot_classic_ros.uf2` again.
 {: .tip}

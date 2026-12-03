@@ -1,6 +1,6 @@
 ---
 title: Edit the config file
-summary: "Give your robot its name. The settings live in one text file on the SD card, so you never need a monitor."
+summary: "Set the robot's name and Wi-Fi in one text file on the SD card."
 redirect_from:
   - /docs/setup/02-configuration/
 ---

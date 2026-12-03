@@ -1,7 +1,7 @@
 {%- comment -%}
-Short screen recording stored in this repo (assets/videos/). No sound.
+Short screen recording stored in this repo (assets/videos/). No sound. Plays by itself and loops.
   file:    file name in assets/videos/, for example mbot-doctor.mp4
   poster:  optional still image in assets/videos/, shown before it plays
   caption: optional text under the video
 {%- endcomment -%}
-<figure class="clip"><video controls muted playsinline preload="metadata"{% if include.poster %} poster="{{ '/assets/videos/' | append: include.poster | relative_url }}"{% endif %}><source src="{{ '/assets/videos/' | append: include.file | relative_url }}" type="video/mp4">Your browser cannot play this video. <a href="{{ '/assets/videos/' | append: include.file | relative_url }}">Download it</a>.</video>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>
+<figure class="clip"><video autoplay muted loop playsinline controls preload="auto"{% if include.poster %} poster="{{ '/assets/videos/' | append: include.poster | relative_url }}"{% endif %}><source src="{{ '/assets/videos/' | append: include.file | relative_url }}" type="video/mp4">Your browser cannot play this video. <a href="{{ '/assets/videos/' | append: include.file | relative_url }}">Download it</a>.</video>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

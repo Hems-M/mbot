@@ -31,7 +31,7 @@ redirect_from:
 These guides use the LCM software on the Omni. They do not apply to the MBot Classic.
 
 <div class="cards">
-  <a class="card" href="{{ '/docs/guides/nomachine/' | relative_url }}"><span class="card-icon">{% include icon.html name="monitor" %}</span><span class="card-title">Connect with NoMachine</span><p class="card-text">See the robot desktop.</p></a>
+  <a class="card" href="{{ '/docs/guides/nomachine/' | relative_url }}"><span class="card-icon">{% include icon.html name="monitor" %}</span><span class="card-title">Connect with NoMachine</span><p class="card-text">See the Omni's screen on your laptop.</p></a>
   <a class="card" href="{{ '/docs/guides/drive/' | relative_url }}"><span class="card-icon">{% include icon.html name="robot" %}</span><span class="card-title">Drive with the web app</span><p class="card-text">Keyboard driving from your browser.</p></a>
   <a class="card" href="{{ '/docs/guides/bridge-api/' | relative_url }}"><span class="card-icon">{% include icon.html name="terminal" %}</span><span class="card-title">MBot Bridge API</span><p class="card-text">Program the Omni in Python or C++.</p></a>
   <a class="card" href="{{ '/docs/guides/mapping/' | relative_url }}"><span class="card-icon">{% include icon.html name="robot" %}</span><span class="card-title">Mapping and localization</span><p class="card-text">Build a map of the room with SLAM.</p></a>

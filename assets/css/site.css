@@ -281,12 +281,11 @@ kbd { font-size: .82em; padding: .1em .45em; border-radius: 5px; border: 1px sol
 .feature-table { table-layout: fixed; }
 .feature-table th[scope="row"] { color: var(--heading); }
 .feature-table col.c-tool { width: 27%; } .feature-table col.c-what { width: 35%; } .feature-table col.c-when { width: 27%; } .feature-table col.c-setup { width: 11%; }
-.feature-table .ft-how { overflow-wrap: anywhere; }
+.feature-table .ft-how { overflow-wrap: break-word; }
 .ft-name { display: block; font-weight: 700; }
 .ft-plain { color: var(--muted); }
-.ft-how { display: inline-block; margin-top: 4px; font-size: .78rem !important; font-weight: 500; }
+.ft-how { display: table; margin-top: 4px; font-size: .78rem !important; font-weight: 500; }
 .th-sub { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
-.compare-table th[scope="row"] { width: 26%; }
 .badge { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin: 0 4px 4px 0; white-space: nowrap; }
 .badge-classic { background: var(--blue); color: #fff; }
 .badge-omni { background: var(--maize); color: #00274C; }
@@ -524,7 +523,6 @@ a.card:hover { border-color: var(--maize-line); box-shadow: var(--shadow-lg); tr
   .feature-table tbody tr:last-child { border-bottom: 0; }
   .feature-table th, .feature-table td { padding: 2px 0; border: 0; }
   .feature-table td[data-label]::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 8px; }
-  .compare-table td[data-label]::before { margin-top: 6px; }
   .gallery figure { flex-basis: calc(50% - 7px); }
   .gallery-one figure, .gallery-wide figure { flex-basis: 100%; }
 }
@@ -537,14 +535,15 @@ a.card:hover { border-color: var(--maize-line); box-shadow: var(--shadow-lg); tr
 }
 
 /* University of Michigan Robotics logo in the header and footer */
-.brand-logo { display: block; height: 30px; width: auto; }
+.brand-logo { display: block; height: 32px; width: auto; }
 .brand-divider { width: 1px; height: 26px; background: rgba(255, 255, 255, .35); }
 .brand-small .brand-divider { background: var(--border-strong); }
-.brand-small .brand-logo { height: 26px; }
+.brand-small .brand-logo { height: 30px; }
+.footer-col .brand-small { margin-bottom: 4px; }
 .logo-on-dark { display: none; }
 [data-theme="dark"] .logo-on-light { display: none; }
 [data-theme="dark"] .logo-on-dark { display: block; }
-@media (max-width: 480px) { .site-header .brand-logo { height: 24px; } .site-header .brand-divider { height: 20px; } }
+@media (max-width: 480px) { .site-header .brand-logo { height: 26px; } }
 
 /* Keep code text clear of the Copy button: the button gets its own row */
 .doc-body pre.has-copy { padding-top: 40px; }

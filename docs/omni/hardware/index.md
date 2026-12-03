@@ -1,6 +1,6 @@
 ---
 title: MBot Omni hardware
-summary: "Build the MBot Omni in five steps. Each plate is built on its own, then stacked."
+summary: "Build the MBot Omni in five steps: build each plate, then stack them."
 needs: [Screwdrivers and hex keys, Soldering iron for threaded inserts]
 redirect_from:
   - /docs/hardware/omni/assembly/

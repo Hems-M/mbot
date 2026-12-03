@@ -1,6 +1,6 @@
 # "What is on the robot" tables.
 # robots: which setup has the tool.
-#   classic = MBot Classic headless setup (Ubuntu 24.04, ROS 2 Jazzy, no desktop)
+#   classic = MBot Classic headless setup (Ubuntu 24.04, ROS 2 Jazzy)
 #   omni    = MBot Omni desktop setup (Raspberry Pi OS, LCM software, NoMachine)
 # how: the command or place you use it. Shown as code unless plain: true.
 
@@ -67,41 +67,63 @@ groups:
         how: NoMachine app
         plain: true
         what: Shows the robot desktop on your laptop.
-        when: Only for tools that need a window. The Classic has no desktop, so it does not use NoMachine.
+        when: To join MWireless, and for tools that open a window. Only on the Omni.
         robots: [omni]
 
   - title: Firmware (control board)
     items:
       - name: Firmware uploader
         how: sudo mbot-upload-firmware flash <file>.uf2
-        what: Copies a firmware file to the Pico on the control board.
-        when: Calibrating, installing firmware, or running a motor or encoder test.
+        what: Copies a firmware file to the Pico on the control board. Put the Pico in flashing mode (BOOTSEL) first.
+        when: Calibrating, installing the firmware, or running a motor or encoder test.
         robots: [classic, omni]
       - name: Classic firmware
         how: mbot_classic_ros.uf2
-        what: The ROS 2 firmware for the Classic. You build it on the robot from mbot_firmware_ros, together with the calibration and test files.
-        when: Right after calibration, and when the firmware code changes.
+        what: The ROS 2 (micro-ROS) firmware for the Classic. You build it on the robot from mbot_firmware_ros. It ends up in ~/mbot_firmware_ros/build with the calibration and test files.
+        when: Once, right after calibration. It stays on the Pico. Flash it again only if the firmware code changes or you replace the control board.
         robots: [classic]
-      - name: Omni firmware
-        how: mbot_omni_*.uf2
-        what: The firmware for the Omni. You download it, together with the calibration and test files, from the firmware releases.
-        when: Right after calibration, and when a new firmware version is released.
-        robots: [omni]
       - name: Calibration file
-        how: mbot_calibrate_*.uf2
+        how: mbot_calibrate_classic.uf2
         what: Spins the wheels to learn your motors and saves the results on the Pico.
         when: Once for a new robot, and after you change a motor, wheel or control board.
-        robots: [classic, omni]
-      - name: Motor and encoder tests
-        how: mbot_*_test.uf2
-        what: Small test programs that spin each motor or print encoder counts.
+        robots: [classic]
+      - name: Motor test
+        how: mbot_classic_motor_test.uf2
+        what: Spins each motor back and forth, one at a time.
         when: When a wheel does not turn or the robot drives crooked.
-        robots: [classic, omni]
+        robots: [classic]
+      - name: Encoder test
+        how: mbot_encoder_test.uf2
+        what: Prints the encoder counts while you turn each wheel by hand. Read them with the serial monitor.
+        when: When one wheel is much too fast after calibration.
+        robots: [classic]
       - name: Serial monitor
         how: sudo minicom -D /dev/mbot_debug -b 115200
         what: Shows what the Pico prints, such as encoder counts and motor speeds.
         when: To check that the firmware runs after flashing, and for the encoder test.
         robots: [classic]
+      # Omni file names include the firmware version. Keep them the same as
+      # firmware_version in _data/mbot.yml.
+      - name: Omni firmware
+        hows: [mbot_omni_v1.2.0_enc48_w96mm.uf2, mbot_omni_v1.2.0_enc48_w101mm.uf2]
+        what: The LCM firmware for the Omni. It talks to the Omni's LCM software, not ROS 2. Download the file for your wheel size (96 mm or 101 mm) from the v1.2.0 firmware release.
+        when: Once, right after calibration. It stays on the Pico. Flash it again only if a new firmware version comes out or you replace the control board.
+        robots: [omni]
+      - name: Calibration file
+        hows: [mbot_calibrate_omni_v1.2.0_enc48_w96mm.uf2, mbot_calibrate_omni_v1.2.0_enc48_w101mm.uf2]
+        what: Spins the wheels to learn your motors and saves the results on the Pico. Use the file for your wheel size.
+        when: Once for a new robot, and after you change a motor, wheel or control board.
+        robots: [omni]
+      - name: Motor test
+        how: mbot_omni_motor_test.uf2
+        what: Spins each motor back and forth, one at a time.
+        when: When a wheel does not turn or the robot drives crooked.
+        robots: [omni]
+      - name: Encoder test
+        how: mbot_encoder_test.uf2
+        what: Prints the encoder counts while you turn each wheel by hand. Read them with the serial monitor.
+        when: When one wheel is much too fast after calibration.
+        robots: [omni]
       - name: Serial monitor
         how: minicom -D /dev/mbot_tty
         what: Shows what the Pico prints, such as encoder counts.
@@ -128,7 +150,7 @@ groups:
       - name: Foxglove
         how: ros2 launch foxglove_bridge foxglove_bridge_launch.xml
         what: Shows the lidar, camera, odometry and plots in your web browser. Nothing to install on your laptop.
-        when: Any time you want to see robot data. It replaces RViz and rqt, which need a desktop.
+        when: Any time you want to see robot data. Use it instead of RViz and rqt.
         robots: [classic]
       - name: MBot web app
         how: http://<robot-ip>
@@ -218,33 +240,3 @@ services:
     - name: mbot-motion-controller.service
       what: Follows paths you send to the robot.
       check: The robot does not follow a path correctly.
-
-# The two setups side by side.
-compare:
-  - label: Robot
-    classic: MBot Classic (Raspberry Pi 5)
-    omni: MBot Omni (Raspberry Pi 4)
-  - label: Robot software
-    classic: Ubuntu 24.04 with ROS 2 Jazzy
-    omni: Raspberry Pi OS with the MBot LCM software
-  - label: Desktop on the robot
-    classic: "No. You work from your laptop over SSH."
-    omni: "Yes. You can open it with NoMachine."
-  - label: Join MWireless
-    classic: sudo mwireless-setup in an SSH terminal
-    omni: SecureW2 JoinNow script inside NoMachine
-  - label: Firmware
-    classic: Built on the robot from mbot_firmware_ros
-    omni: Downloaded from the mbot_firmware releases
-  - label: Test drive
-    classic: Robot dashboard in the browser, or teleop_twist_keyboard in a terminal
-    omni: MBot web app in the browser
-  - label: See robot data
-    classic: Robot dashboard and Foxglove in the browser, ros2 topic commands
-    omni: Web app, mbot lcm-spy
-  - label: Check the whole robot
-    classic: mbot doctor
-    omni: mbot service status
-  - label: Main way to work
-    classic: VS Code Remote-SSH
-    omni: VS Code Remote-SSH, NoMachine when you need a window

@@ -24,7 +24,7 @@ Usage: mbot {service|lcm-spy|lcm-msg} [args]
 
 The tools come with `mbot_lcm_base`. If `mbot` is not found, open a new terminal and try again.
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/B150ZqKUrf4" title="MBot command line tools" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/B150ZqKUrf4?autoplay=1&mute=1&loop=1&playlist=B150ZqKUrf4&playsinline=1&rel=0" title="MBot command line tools" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ## mbot service
 
@@ -53,7 +53,7 @@ mbot service disable mbot-motion-controller.service
 
 What each service does: [Background services]({{ site.baseurl }}/docs/guides/software-features/#background-services).
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KTV3hlaVQY4" title="mbot service demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KTV3hlaVQY4?autoplay=1&mute=1&loop=1&playlist=KTV3hlaVQY4&playsinline=1&rel=0" title="mbot service demo" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ## mbot lcm-spy
 
@@ -75,7 +75,7 @@ mbot lcm-spy [--channels CHANNELS] [--rate RATE] [--module MODULE]
 
 Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to quit.
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/9egBSuIqhUo" title="mbot lcm-spy demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/9egBSuIqhUo?autoplay=1&mute=1&loop=1&playlist=9egBSuIqhUo&playsinline=1&rel=0" title="mbot lcm-spy demo" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 ## mbot lcm-msg
 
@@ -90,4 +90,4 @@ mbot lcm-msg [--module MODULE] {show,list}
 | Show two at once | `mbot lcm-msg show pose3D_t,pose2D_t` |
 | Did my new message type install? | `mbot lcm-msg list` |
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/zSHahiZNv_A" title="mbot lcm-msg demo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/zSHahiZNv_A?autoplay=1&mute=1&loop=1&playlist=zSHahiZNv_A&playsinline=1&rel=0" title="mbot lcm-msg demo" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>

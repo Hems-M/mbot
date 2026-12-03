@@ -5,10 +5,8 @@
     <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
       {% include icon.html name="menu" %}
     </button>
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="MBot home">
-      <img class="brand-logo" src="{{ '/assets/images/brand/um-robotics-logo-white.png' | relative_url }}" alt="University of Michigan Robotics" width="176" height="36">
-      <span class="brand-divider" aria-hidden="true"></span>
-      <span class="brand-text">MBot</span>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="MBot documentation home">
+      <img class="brand-logo" src="{{ '/assets/images/brand/um-robotics-logo-white.svg' | relative_url }}" alt="University of Michigan Robotics" width="176" height="36">
     </a>
     <nav class="top-nav" aria-label="Main">
       <a href="{{ '/docs/' | relative_url }}"{% if u == '/docs/' or u contains '/docs/basics' %} aria-current="page"{% endif %}>Documentation</a>

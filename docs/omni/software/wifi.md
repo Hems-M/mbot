@@ -10,7 +10,7 @@ needs: [Your uniqname and UM password, NoMachine connected (step 3)]
 |---|---|
 | **UM campus (MWireless)** | Follow the steps on this page. |
 | **Home, or a phone hotspot** | Put the Wi-Fi name and password in `mbot_config.txt` ([step 2]({{ site.baseurl }}/docs/omni/software/configure/)) and restart the robot. Skip this page. |
-| **No Wi-Fi at all** | Stay on the robot's hotspot and use `<robot-name>.local` as the address. |
+| **No Wi-Fi at all** | Stay on the robot's hotspot and use `{{ site.data.mbot.hotspot_ip }}` as the address. You will not have internet on the robot. |
 
 ## Join MWireless
 

@@ -46,7 +46,7 @@ Click **Terminal > New Terminal**. This terminal runs **on the robot**. You type
 
 The video was recorded on an MBot Omni. The VS Code steps are the same for both robots.
 
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/65J26m_rSxE" title="Connecting to the MBot with VS Code (recorded on an MBot Omni)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/65J26m_rSxE?autoplay=1&mute=1&loop=1&playlist=65J26m_rSxE&playsinline=1&rel=0" title="Connecting to the MBot with VS Code (recorded on an MBot Omni)" loading="lazy" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 {% endunless %}
 
 > **Your IP changed?** When the robot's address changes (for example hotspot vs MWireless), add it again as a new host with the new address.

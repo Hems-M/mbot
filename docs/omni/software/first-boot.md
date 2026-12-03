@@ -26,7 +26,7 @@ The robot cannot join MWireless yet, so it makes its own Wi-Fi network.
 ## 3. Open the robot desktop in NoMachine
 
 1. Install **NoMachine** on your laptop from [nomachine.com](https://www.nomachine.com/) if you do not have it.
-2. In NoMachine, add a new connection. Give it a clear name. For **Host**, type `<robot-name>.local`.
+2. In NoMachine, add a new connection. Give it a clear name. For **Host**, type `{{ site.data.mbot.hotspot_ip }}` (the robot's address on its hotspot).
 3. Connect. Log in with username `{{ site.data.mbot.user }}` and password `{{ site.data.mbot.password }}`.
 {: .steps}
 
