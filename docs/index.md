@@ -30,7 +30,7 @@ redirect_from:
   <div class="card">
     <div class="card-img"><img src="{{ '/assets/images/mbot-omni-no-bkg.png' | relative_url }}" alt="MBot Omni"></div>
     <span class="card-title">MBot Omni</span>
-    <p class="card-text">Three omni wheels, Raspberry Pi 4. Software uses the <strong>desktop setup</strong> with NoMachine.</p>
+    <p class="card-text">Three omni wheels, Raspberry Pi 4. Software uses the <strong>headless setup</strong> with ROS 2.</p>
     <div class="btn-row">
       <a class="btn btn-ghost" href="{{ '/docs/omni/hardware/' | relative_url }}">Hardware</a>
       <a class="btn btn-blue" href="{{ '/docs/omni/software/' | relative_url }}">Software</a>

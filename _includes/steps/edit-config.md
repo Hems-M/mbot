@@ -3,11 +3,9 @@
    > If a message says the drive has a problem or asks to "fix" or "scan" it, **ignore it**. Close the message.
    {: .warn}
 
-{% if include.robot == "classic" %}2. **Open the drive called `system-boot`** in File Explorer (Windows) or Finder (Mac). The name can be a little different on some laptops; it is the small drive that holds `mbot_config.txt`.
+2. **Open the drive called `system-boot`** in File Explorer (Windows) or Finder (Mac). The name can be a little different on some laptops; it is the small drive that holds `mbot_config.txt`.
 
-   {% include gallery.html dir="/assets/images/setup/" files="sd_device.png" captions="Example from the Omni card, where the drive is called bootfs. On the Classic it is called system-boot." size="md" %}{% else %}2. **Open the drive called `bootfs`** in File Explorer (Windows) or Finder (Mac).
-
-   {% include gallery.html dir="/assets/images/setup/" files="sd_device.png" captions="The SD card shows up as bootfs" size="md" %}{% endif %}
+   {% include gallery.html dir="/assets/images/setup/" files="sd_device.png" captions="Example from an older card, where the drive is called bootfs. On the MBot image it is called system-boot." size="md" %}
 
 3. **Open `mbot_config.txt`** with any text editor (Notepad, TextEdit, VS Code).
 

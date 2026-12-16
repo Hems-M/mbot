@@ -1,7 +1,6 @@
 ---
 title: Turn on and connect
-summary: "Start the robot, join its hotspot, and open the robot desktop with NoMachine."
-needs: [NoMachine on your laptop]
+summary: "Start the robot, join its hotspot from your laptop, and open a terminal on the robot."
 ---
 
 ## 1. Turn the robot on
@@ -16,23 +15,55 @@ needs: [NoMachine on your laptop]
 The robot cannot join MWireless yet, so it makes its own Wi-Fi network.
 
 1. On your laptop, open the Wi-Fi list.
-2. Find the network called **`<robot-name>-AP`**.
+2. Find the network called **`<robot-name>-AP`**, for example `mbot-0000-AP`.
 3. Join it. The password is **`{{ site.data.mbot.hotspot_password }}`** (or the `mbot_ap_password` you set in the config file).
 {: .steps}
 
-> **No hotspot yet?** It can take a few minutes to appear. Check with your phone's Wi-Fi list too. While you are on the hotspot, your laptop has no internet. That is normal.
+> **No hotspot yet?** It can take a few minutes to appear. Check with your phone's Wi-Fi list too.
 {: .tip}
 
-## 3. Open the robot desktop in NoMachine
+> While you are on the hotspot, **your laptop has no internet**. That is normal. You switch back in the next step.
+{: .tip}
 
-1. Install **NoMachine** on your laptop from [nomachine.com](https://www.nomachine.com/) if you do not have it.
-2. In NoMachine, add a new connection. Give it a clear name. For **Host**, type `{{ site.data.mbot.hotspot_ip }}` (the robot's address on its hotspot).
-3. Connect. Log in with username `{{ site.data.mbot.user }}` and password `{{ site.data.mbot.password }}`.
+## 3. Open a terminal on the robot
+
+1. Open a terminal on your laptop: **Terminal** on Mac or Linux, **PowerShell** on Windows.
+2. Run:
+   ```bash
+   ssh {{ site.data.mbot.user }}@{{ site.data.mbot.hotspot_ip }}
+   ```
+3. The first time, it asks if you trust this computer. Type `yes` and press Enter.
+4. Type the password: `{{ site.data.mbot.password }}`. Nothing shows while you type. That is normal.
 {: .steps}
 
-{% include gallery.html dir="/assets/images/setup/" files="nomachine-add-host.jpg,nomachine-login.jpg" captions="Add the robot as a host|Log in" size="md" %}
+**It worked if** your prompt changes to something like `mbot@mbot-0000:~$`. Every command you type now runs on the robot.
 
-**It worked if** you see the Raspberry Pi desktop in the NoMachine window.
+### The welcome message
 
-> **Using home Wi-Fi?** If you put your home Wi-Fi in the config file, the robot joins it and does **not** make a hotspot. Join your laptop to the same Wi-Fi, read the IP on the robot's screen, and use that IP as the NoMachine host. Then skip to [Connect with VS Code]({{ site.baseurl }}/docs/omni/software/vscode/).
+Each time you log in, the robot prints a short summary at the end of the welcome text. It looks like this (your name, IP and build will differ):
+
+```text
+ MBot mbot-0000   server image Build-20 2026-12-11
+ IP address : 192.168.3.1
+ Agent      : running   OLED: running
+ Pico       : connected
+
+ First steps : mbot setup     (robot name, password, MWireless)
+ Check-up    : mbot doctor    (what is wrong and how to fix it)
+ Dashboard   : http://192.168.3.1   (in your laptop browser)
+ Everything  : mbot           (all MBot commands start with mbot)
+```
+
+- **Pico: connected** means the control board is plugged in. **Agent: running** means it is linked to ROS 2.
+- `mbot doctor` checks the whole robot. See [Check-up with mbot doctor]({{ site.baseurl }}/docs/guides/mbot-doctor/).
+- The **Dashboard** address opens the [robot dashboard]({{ site.baseurl }}/docs/guides/dashboard/) in your browser.
+- Type `mbot` on its own to list all MBot commands.
+
+> Ubuntu may also print lines about updates and "ESM Apps". You can ignore them during setup.
+{: .tip}
+
+> **Did not connect?** Try the robot's name instead of the number: `ssh {{ site.data.mbot.user }}@<robot-name>.local`
+{: .tip}
+
+> **Using home Wi-Fi?** If you put your home Wi-Fi in the config file, the robot joins it and does **not** make a hotspot. Join your laptop to the same Wi-Fi, read the IP on the robot's screen, then skip to [Connect with VS Code]({{ site.baseurl }}/docs/omni/software/vscode/).
 {: .tip}

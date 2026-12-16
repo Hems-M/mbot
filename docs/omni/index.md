@@ -15,10 +15,10 @@ redirect_from:
     <span class="card-go">Build the robot {% include icon.html name="arrow-right" %}</span>
   </a>
   <a class="card" href="{{ '/docs/omni/software/' | relative_url }}">
-    <span class="card-icon">{% include icon.html name="monitor" %}</span>
+    <span class="card-icon">{% include icon.html name="terminal" %}</span>
     <span class="tag">7 steps</span>
-    <span class="card-title">Software (desktop setup)</span>
-    <p class="card-text">Flash the SD card, join Wi-Fi through the robot desktop in NoMachine, calibrate and drive.</p>
+    <span class="card-title">Software (headless setup)</span>
+    <p class="card-text">Flash the SD card, join Wi-Fi from a terminal, calibrate and drive.</p>
     <span class="card-go">Set up the software {% include icon.html name="arrow-right" %}</span>
   </a>
 </div>
@@ -29,7 +29,7 @@ redirect_from:
 
 | Part | What it does |
 |---|---|
-| Raspberry Pi 4 (in a heatsink case) | The main computer. Runs Linux, a desktop, and your code. |
+| Raspberry Pi 4 (in a heatsink case) | The main computer. Runs Linux and your code. |
 | MBot Control Board with Pico | Drives the motors and reads the encoders and IMU. Talks to the Pi over USB. |
 | 3 motors with encoders | Each turns one omni wheel. The encoders count how far each wheel turned. |
 | 3 omni wheels | Wheels with small rollers, so the robot can slide sideways. |

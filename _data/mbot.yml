@@ -14,10 +14,13 @@ firmware_releases: https://github.com/mbot-project/mbot_firmware/releases
 
 # SD card images. One link for each robot.
 # classic_headless: the MBot Classic headless image.
-# full_omni: the MBot Omni image.
+# omni: the MBot Omni image (Ubuntu 24.04, ROS 2). Leave it empty until it is released:
+#   the "Flash the SD card" page then tells students to ask course staff.
+# full_omni: the old MBot Omni desktop image (Raspberry Pi OS, LCM). No page links to it.
 # base: the base image used only by the "Build a new image" guide.
 images:
   classic_headless: "https://www.dropbox.com/scl/fo/2x70dspqzdd3rrxu60g9n/AIrzrIsXB5RSlizuFKRoO2U?rlkey=6zx5hzsry09gxthtzed7afu9s&st=3z4jw5jq&e=1&dl=0"
+  omni: ""
   full_omni: https://www.dropbox.com/scl/fi/hq1yp1lm7g8i6rrb9dgzz/2024-11-21-mbot-full-omni-bookworm.img.gz?rlkey=k97jkc9qm23ffh83qh9bvvic1&st=eivjt3xq&dl=0
   base: https://www.dropbox.com/scl/fi/t10624sp4g2np0kftc0sk/2026-01-15-mbot-base-bookworm.img.gz?rlkey=zs5rvn4uqqmd0z612ebq4bxkm&st=if9hp6xo&dl=0
 

@@ -60,7 +60,7 @@ This test spins each motor back and forth, one at a time.
 {% if r == "classic" -%}
 1. The motor test is `mbot_classic_motor_test.uf2` in `~/mbot_firmware_ros/build` (see [Build the firmware]({{ site.baseurl }}/docs/classic/software/calibrate/#1-build-the-firmware)).
 {%- else -%}
-1. Download `mbot_omni_motor_test.uf2` from the [firmware guide]({{ site.baseurl }}/docs/guides/firmware/#mbot-omni-download-it).
+1. The motor test is `mbot_omni_motor_test.uf2` in `/opt/mbot/firmware/omni` on the robot. Run `cd /opt/mbot/firmware/omni` first.
 {%- endif %}
 2. Turn the robot **upside down**.
 3. Put the Pico in flashing mode and flash the file: `sudo mbot-upload-firmware flash <file>.uf2`
@@ -92,10 +92,10 @@ The encoder board on the back of a motor can bend, so the magnet rubs on the boa
    sudo minicom -D /dev/mbot_debug -b 115200
    ```
 {%- else -%}
-1. Download `mbot_encoder_test.uf2` from the [firmware guide]({{ site.baseurl }}/docs/guides/firmware/#mbot-omni-download-it) and flash it (Pico in flashing mode first).
+1. Flash `mbot_encoder_test.uf2` from `/opt/mbot/firmware/omni` on the robot.
 2. Turn the robot **upside down**, then open the serial monitor:
    ```bash
-   minicom -D /dev/mbot_tty
+   sudo minicom -D /dev/mbot_debug -b 115200
    ```
 {%- endif %}
 3. Turn each wheel by hand, one at a time. Its count should go **up** one way and **down** the other way.

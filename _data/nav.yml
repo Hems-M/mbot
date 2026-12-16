@@ -76,7 +76,7 @@
         title: Omni software setup
         url: /docs/omni/software/
     - id: omni-software
-      title: Software (desktop setup)
+      title: Software (headless setup)
       url: /docs/omni/software/
       steps:
         - title: Flash the SD card

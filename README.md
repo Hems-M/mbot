@@ -15,7 +15,7 @@ Home (index.html)
 │   │   └── Software  (docs/classic/software/)  7 steps, headless setup
 │   ├── MBot Omni (docs/omni/)
 │   │   ├── Hardware  (docs/omni/hardware/)     6 steps
-│   │   └── Software  (docs/omni/software/)     7 steps, desktop setup with NoMachine
+│   │   └── Software  (docs/omni/software/)     7 steps, headless setup
 │   ├── Guides (docs/guides/)
 │   └── Help (docs/help/)
 └── UM Courses (courses.md)
